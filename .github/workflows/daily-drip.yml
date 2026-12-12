@@ -1,0 +1,22 @@
+name: Daily drip
+
+# Every day, move the next few commits from `queue` onto `main`.
+on:
+  schedule:
+    - cron: "40 18 * * *"   # 18:40 UTC = 12:10 AM IST (next day)
+  workflow_dispatch:         # "Run workflow" button for a manual run
+
+permissions:
+  contents: write
+
+jobs:
+  drip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Move next commits from queue to main
+        env:
+          COMMITS_PER_DAY: ${{ vars.COMMITS_PER_DAY || '4' }}
+        run: bash scripts/drip.sh

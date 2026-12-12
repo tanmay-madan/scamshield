@@ -1,0 +1,182 @@
+{
+  "production_model": "logreg",
+  "train_size_final": 12532,
+  "datasets": {
+    "sms_spam_collection": 5572,
+    "synthetic_india": 6960,
+    "handwritten_eval": 30,
+    "india_templates": 116
+  },
+  "comparison": {
+    "logreg": {
+      "india_unseen_templates_5_splits": {
+        "accuracy": {
+          "mean": 0.9557,
+          "std": 0.0524
+        },
+        "precision": {
+          "mean": 0.9685,
+          "std": 0.0402
+        },
+        "recall": {
+          "mean": 0.9363,
+          "std": 0.0811
+        },
+        "f1": {
+          "mean": 0.9513,
+          "std": 0.0586
+        },
+        "brier": {
+          "mean": 0.0384,
+          "std": 0.035
+        }
+      },
+      "india_category_accuracy": {
+        "mean": 0.6957,
+        "std": 0.0885
+      },
+      "sms_spam_test": {
+        "n": 1115,
+        "accuracy": 0.9901,
+        "precision": 1.0,
+        "recall": 0.9262,
+        "f1": 0.9617,
+        "brier": 0.009,
+        "roc_auc": 0.9934
+      },
+      "handwritten": {
+        "n": 30,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "brier": 0.0012,
+        "roc_auc": 1.0
+      },
+      "latency_ms_per_message": 0.163
+    },
+    "linear_svm": {
+      "india_unseen_templates_5_splits": {
+        "accuracy": {
+          "mean": 0.9056,
+          "std": 0.0493
+        },
+        "precision": {
+          "mean": 0.9725,
+          "std": 0.0464
+        },
+        "recall": {
+          "mean": 0.824,
+          "std": 0.0719
+        },
+        "f1": {
+          "mean": 0.8914,
+          "std": 0.0588
+        },
+        "brier": {
+          "mean": 0.0666,
+          "std": 0.0304
+        }
+      },
+      "india_category_accuracy": {
+        "mean": 0.6957,
+        "std": 0.0885
+      },
+      "sms_spam_test": {
+        "n": 1115,
+        "accuracy": 0.9839,
+        "precision": 1.0,
+        "recall": 0.8792,
+        "f1": 0.9357,
+        "brier": 0.0144,
+        "roc_auc": 0.9821
+      },
+      "handwritten": {
+        "n": 30,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "brier": 0.0103,
+        "roc_auc": 1.0
+      },
+      "latency_ms_per_message": 0.173
+    },
+    "naive_bayes": {
+      "india_unseen_templates_5_splits": {
+        "accuracy": {
+          "mean": 0.9048,
+          "std": 0.0546
+        },
+        "precision": {
+          "mean": 0.8503,
+          "std": 0.0695
+        },
+        "recall": {
+          "mean": 0.98,
+          "std": 0.04
+        },
+        "f1": {
+          "mean": 0.909,
+          "std": 0.049
+        },
+        "brier": {
+          "mean": 0.0832,
+          "std": 0.045
+        }
+      },
+      "india_category_accuracy": {
+        "mean": 0.6957,
+        "std": 0.0885
+      },
+      "sms_spam_test": {
+        "n": 1115,
+        "accuracy": 0.974,
+        "precision": 0.9688,
+        "recall": 0.8322,
+        "f1": 0.8953,
+        "brier": 0.0217,
+        "roc_auc": 0.9851
+      },
+      "handwritten": {
+        "n": 30,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "brier": 0.0,
+        "roc_auc": 1.0
+      },
+      "latency_ms_per_message": 0.169
+    }
+  },
+  "confusion_matrix_unseen": {
+    "labels": [
+      "safe",
+      "scam"
+    ],
+    "matrix": [
+      [
+        1603,
+        23
+      ],
+      [
+        14,
+        735
+      ]
+    ]
+  },
+  "category_accuracy_unseen": {
+    "bill_disconnect": 1.0,
+    "delivery_customs": 0.95,
+    "digital_arrest": 1.0,
+    "investment": 0.867,
+    "job_task": 0.0,
+    "kyc_bank": 1.0,
+    "loan_app": 0.0,
+    "lottery_prize": 1.0,
+    "otp_theft": 1.0,
+    "upi_refund": 1.0
+  },
+  "handwritten_errors": []
+}

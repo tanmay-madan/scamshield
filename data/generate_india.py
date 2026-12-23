@@ -212,6 +212,55 @@ SAFE = [
 ]
 
 
+# Hindi in Devanagari script (real scams increasingly arrive like this, not only in Hinglish)
+HINDI_SCAM = {
+    "kyc_bank": [
+        "प्रिय ग्राहक, आपका {bank} खाता आज बंद हो जाएगा। तुरंत KYC अपडेट करें {link}",
+        "{bank} अलर्ट: आपका पैन लिंक नहीं है। {hrs} घंटे में खाता ब्लॉक होगा। यहां क्लिक करें {link}",
+    ],
+    "upi_refund": [
+        "आपको {amt} का रिफंड मिला है। पैसे पाने के लिए अपना UPI पिन डालें",
+        "{amt} आपके खाते में आने के लिए QR स्कैन करके पिन डाल दीजिए",
+    ],
+    "lottery_prize": [
+        "बधाई हो! आपका मोबाइल नंबर {big} की लॉटरी जीत गया है। इनाम पाने के लिए {phone} पर कॉल करें",
+        "आपने KBC लकी ड्रॉ में {big} जीते हैं। {small} प्रोसेसिंग शुल्क भरकर इनाम लें",
+    ],
+    "job_task": [
+        "घर बैठे रोज़ {amt} कमाएं। सिर्फ वीडियो लाइक करने हैं। WhatsApp करें {phone}",
+        "ऑनलाइन पार्ट टाइम काम, हर टास्क पर {small}। रजिस्ट्रेशन शुल्क {small}",
+    ],
+    "loan_app": [
+        "बिना कागज़ के {big} का लोन 5 मिनट में। प्रोसेसिंग फीस {small} भरें {link}",
+    ],
+    "delivery_customs": [
+        "{courier}: आपका पार्सल रुका हुआ है। कस्टम ड्यूटी {small} भरें, वरना लौटा दिया जाएगा {link}",
+    ],
+    "otp_theft": [
+        "सर, गलती से आपके नंबर पर OTP चला गया है, कृपया वो OTP बता दीजिए",
+        "आपका {bank} रिवॉर्ड रिडीम करने के लिए अभी आया OTP शेयर करें",
+    ],
+    "bill_disconnect": [
+        "प्रिय उपभोक्ता, आज रात 9:30 बजे आपकी बिजली काट दी जाएगी। तुरंत {phone} पर संपर्क करें",
+    ],
+    "digital_arrest": [
+        "मैं मुंबई साइबर क्राइम से बोल रहा हूं। आपके आधार से मनी लॉन्ड्रिंग हुई है। वीडियो कॉल पर रहें, वरना गिरफ्तारी होगी",
+        "सीबीआई नोटिस: आपके नाम पर अवैध पार्सल पकड़ा गया है। तुरंत {phone} पर कॉल करें",
+    ],
+    "investment": [
+        "हमारे VIP ग्रुप में जुड़ें, रोज़ 10% मुनाफा पक्का। अभी {amt} निवेश करें {link}",
+    ],
+}
+HINDI_SAFE = [
+    "आपका OTP {otp} है। यह 10 मिनट तक मान्य है। किसी के साथ साझा न करें - {bank}",
+    "आपके खाते {acct} से {amt} डेबिट हुए। अगर यह आपने नहीं किया तो 1930 पर कॉल करें",
+    "मम्मी, मैं शाम 7 बजे तक घर पहुंच जाऊंगा",
+    "{courier}: आपका पार्सल आज शाम तक डिलीवर होगा",
+    "कल की मीटिंग 11 बजे है, समय पर आ जाना",
+    "आपका {small} का रिचार्ज सफल रहा। धन्यवाद",
+]
+
+
 # ------------------------------------------------------------------ noise
 def noisy(text: str) -> str:
     """Apply light real-world noise that scammers (and users) produce."""
@@ -231,6 +280,8 @@ def build(n: int, seed: int = 42):
     random.seed(seed)
     templates = [(f"scam_{c}_{i}", c, t) for c, ts in SCAM.items() for i, t in enumerate(ts)]
     templates += [(f"safe_{i}", "safe", t) for i, t in enumerate(SAFE)]
+    templates += [(f"hi_scam_{c}_{i}", c, t) for c, ts in HINDI_SCAM.items() for i, t in enumerate(ts)]
+    templates += [(f"hi_safe_{i}", "safe", t) for i, t in enumerate(HINDI_SAFE)]
     rows = []
     per = max(1, n // len(templates))
     for tid, cat, t in templates:

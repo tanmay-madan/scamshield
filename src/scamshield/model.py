@@ -2,8 +2,11 @@
 
 Why this design:
 - char n-grams survive Hinglish spelling variants and obfuscation (K.Y.C, @ccount)
+  and work for Devanagari Hindi too
 - logistic regression is fast and explainable: every word's push toward
-  "scam" or "safe" can be shown in the UI
+  "scam" can be shown in the UI
+- three classes, not two: safe, promo (ordinary advertising) and scam, so an
+  Airtel or Flipkart offer isn't called a scam
 - a second classifier predicts the scam *type* (KYC, UPI refund, job task ...)
 """
 from __future__ import annotations
@@ -39,8 +42,8 @@ CATEGORY_NAMES = {
     "bill_disconnect": "Fake electricity / gas disconnection",
     "digital_arrest": "'Digital arrest' / police impersonation",
     "investment": "Fake investment / trading tips",
-    "promo_spam": "Promotional spam",
 }
+CLASSES = ("safe", "promo", "scam")
 
 
 def _clean(t: str) -> str:
@@ -52,11 +55,14 @@ def _clean(t: str) -> str:
 
 
 class ScamShield:
-    version = "2.0.0"
+    version = "3.0.0"
 
     def __init__(self, kind: str = "logreg"):
         self.kind = kind
-        self.word = TfidfVectorizer(preprocessor=_clean, ngram_range=(1, 2), min_df=2, sublinear_tf=True)
+        # the default token pattern splits Hindi words at vowel signs (they aren't \w), so include the
+        # whole Devanagari block
+        self.word = TfidfVectorizer(preprocessor=_clean, ngram_range=(1, 2), min_df=2, sublinear_tf=True,
+                                    token_pattern=r"(?u)[\w\u0900-\u097F]{2,}")
         self.char = TfidfVectorizer(preprocessor=_clean, analyzer="char_wb", ngram_range=(2, 5), min_df=3,
                                     sublinear_tf=True, max_features=60000)
         self.clf = MODEL_KINDS[kind]()
@@ -73,24 +79,39 @@ class ScamShield:
         return hstack([W, C, F]).tocsr()
 
     def fit(self, texts, labels, categories):
+        """labels: "safe", "promo" or "scam" for each text."""
         texts = list(texts)
         labels = np.asarray(labels)
         X = self._X(texts, fit=True)
         self.clf.fit(X, labels)
-        scam_idx = np.where(labels == 1)[0]
+        self.classes_ = [str(c) for c in self.clf.classes_]
+        scam_idx = np.where(labels == "scam")[0]
         self.cat.fit(X[scam_idx], np.asarray(categories)[scam_idx])
         return self
 
     # ---------------------------------------------------------------- inference
+    def class_proba(self, texts) -> np.ndarray:
+        """Probabilities as columns in CLASSES order (a missing class gets 0)."""
+        P = self.clf.predict_proba(self._X(list(texts)))
+        out = np.zeros((P.shape[0], len(CLASSES)))
+        for j, c in enumerate(self.classes_):
+            out[:, CLASSES.index(c)] = P[:, j]
+        return out
+
     def predict_proba(self, texts):
-        return self.clf.predict_proba(self._X(list(texts)))[:, 1]
+        """Probability that each text is a scam."""
+        return self.class_proba(texts)[:, CLASSES.index("scam")]
+
+    def predict_label(self, texts) -> np.ndarray:
+        return np.array(CLASSES)[self.class_proba(texts).argmax(axis=1)]
 
     def predict_category(self, texts):
         return self.cat.predict(self._X(list(texts)))
 
     def analyze(self, text: str, threshold: float = 0.5) -> dict:
         X = self._X([text])
-        p_model = float(self.clf.predict_proba(X)[0, 1])
+        probs = self.class_proba([text])[0]
+        p_model = float(probs[CLASSES.index("scam")])
         link_reports = links.analyze_text_links(text)
         max_link = max((lr["risk"] for lr in link_reports), default=0)
         # fusion: a clearly dangerous link raises the score even if the wording looks calm
@@ -98,12 +119,20 @@ class ScamShield:
         if max_link >= 60:
             p = max(p, 0.5 + 0.5 * p_model, min(0.9, max_link / 100))
         flags = redflags.detect(text)
-        verdict = "scam" if p >= threshold else ("suspicious" if p >= 0.3 else "safe")
-        cat = str(self.cat.predict(X)[0]) if verdict != "safe" else None
+        if p >= threshold:
+            verdict = "scam"
+        elif p >= 0.3:
+            verdict = "suspicious"
+        elif probs[CLASSES.index("promo")] > probs[CLASSES.index("safe")]:
+            verdict = "promo"  # ordinary advertising: annoying, not dangerous
+        else:
+            verdict = "safe"
+        cat = str(self.cat.predict(X)[0]) if verdict in ("scam", "suspicious") else None
         return {
             "text": text,
             "scam_probability": round(p, 4),
             "model_probability": round(p_model, 4),
+            "probabilities": {c: round(float(v), 4) for c, v in zip(CLASSES, probs)},
             "verdict": verdict,
             "risk_score": int(round(p * 100)),
             "category": cat,
@@ -118,11 +147,18 @@ class ScamShield:
     def word_contributions(self, text: str, k: int = 8) -> list[dict]:
         """Words (from the word TF-IDF block) that pushed the score most, with sign."""
         w = self.word.transform([text])
-        coef = self.clf.coef_[0][: len(self.word.vocabulary_)]
+        coef = self.scam_coef()[: len(self.word.vocabulary_)]
         contrib = w.multiply(coef).tocoo()
         vocab = self.word.get_feature_names_out()
         items = sorted(zip(contrib.col, contrib.data), key=lambda x: -abs(x[1]))[:k]
         return [{"term": str(vocab[i]), "weight": round(float(v), 3)} for i, v in items if abs(v) > 0.01]
+
+    def scam_coef(self) -> np.ndarray:
+        """Weights pushing toward "scam" (logistic regression only)."""
+        coef = self.clf.coef_
+        if coef.shape[0] == 1:  # two classes: sklearn keeps one row, for classes_[1]
+            return coef[0] if self.classes_[1] == "scam" else -coef[0]
+        return coef[self.classes_.index("scam")]
 
     # ---------------------------------------------------------------- io
     def save(self, path: str | Path):

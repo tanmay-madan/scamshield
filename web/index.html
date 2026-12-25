@@ -21,6 +21,7 @@
   --stamp:#c4122f;       /* post-office red */
   --amber:#b97a00;
   --green:#1d7448;
+  --promo:#5a5f9e;       /* advertising: annoying, not dangerous */
   --line:#a9bfcd;
   --r-lg:22px; --r-sm:10px;
   --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -104,6 +105,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--ink);backg
 .stamp small{display:block;font:600 11px/1.2 var(--body);letter-spacing:.02em;margin-top:4px;text-align:center}
 .stamp.suspicious{color:var(--amber)}
 .stamp.safe{color:var(--green)}
+.stamp.promo{color:var(--promo)}
 .stamp.press{animation:press .42s cubic-bezier(.2,.9,.3,1.25) both}
 @keyframes press{0%{transform:rotate(-9deg) scale(2.4);opacity:0}60%{opacity:.95}100%{transform:rotate(-9deg) scale(1);opacity:.88}}
 
@@ -128,7 +130,18 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--ink);backg
 .linkcard{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;display:grid;gap:4px}
 .linkcard .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .lvl{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;color:#fff;white-space:nowrap}
-.lvl.high{background:var(--stamp)}.lvl.medium{background:var(--amber)}.lvl.low{background:var(--green)}
+.lvl.high{background:var(--stamp)}.lvl.medium{background:var(--amber)}.lvl.low{background:var(--green)}.lvl.promo{background:var(--promo)}
+.report textarea{width:100%;min-height:170px;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:12px;padding:10px;background:#f7fafc;color:var(--ink)}
+.report .row{gap:8px;flex-wrap:wrap}
+.report input{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;min-width:200px}
+.qrgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start}
+@media (max-width:860px){.qrgrid{grid-template-columns:1fr}}
+.qrmeaning{font:700 20px/1.35 var(--display);margin:14px 0 6px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14.5px;margin:10px 0}
+.kv span{color:var(--ink-soft)}
+.qrsamples{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.qrsamples button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px;display:grid;gap:4px;justify-items:center;font-size:12.5px;color:var(--ink)}
+.qrsamples img{width:84px;height:84px;image-rendering:pixelated}
 .advice{background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px}
 .advice h3{color:#fff}
 .advice p{margin:0 0 12px}
@@ -182,6 +195,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     </a>
     <nav role="tablist" aria-label="Sections">
       <button role="tab" aria-selected="true" data-view="check">Check a message</button>
+      <button role="tab" aria-selected="false" data-view="qr">Check a QR</button>
       <button role="tab" aria-selected="false" data-view="link">Check a link</button>
       <button role="tab" aria-selected="false" data-view="batch">Check many</button>
       <button role="tab" aria-selected="false" data-view="model">How it works</button>
@@ -195,7 +209,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <div class="wrap">
     <div class="hero">
       <h1>Got a message asking for your OTP, PIN or a “small fee”?</h1>
-      <p>Paste it here before you reply. ScamShield marks every warning sign, in English or Hinglish, and tells you what to do next.</p>
+      <p>Paste it here before you reply. ScamShield marks every warning sign, in English, Hinglish or Hindi, tells you what to do next, and writes the complaint for you.</p>
     </div>
     <div class="grid">
       <div class="panel compose">
@@ -213,7 +227,10 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
           <button class="chip" data-ex="Ghar baithe kamao 3000 roz. Sirf Google reviews dene hai. Joining fee 499. WhatsApp 9876543210">Task job</button>
           <button class="chip" data-ex="CBI notice: Your Aadhaar is linked to a money laundering case. Join video call or you will be arrested">Digital arrest</button>
           <button class="chip" data-ex="Your package could not be delivered. Pay Rs 25 redelivery fee at indiapost.in-track.xyz">Parcel fee</button>
+          <button class="chip" data-ex="प्रिय ग्राहक, आपका SBI खाता आज बंद हो जाएगा। तुरंत KYC अपडेट करें sbi-kyc-update.xyz">Hindi KYC scam</button>
+          <button class="chip" data-ex="Mam OLX pe aapka sofa le raha hu, advance 5000 bhejne ke liye QR scan karke PIN daal do">QR “payment”</button>
           <button class="chip" data-ex="Rs 450 debited from A/c XX4421 on 12/12 to Swiggy. Not you? Call the number on the back of your card">Real bank alert</button>
+          <button class="chip" data-ex="Lenskart Diwali Sale is live! Buy 1 Get 1 Free with up to 40% off on eyeglasses. Shop now lenskart.com">Shop advert</button>
           <button class="chip" data-ex="Bhai kal Jaipur pahunch raha hu, station pe mil lena">Friend</button>
         </div>
         <p class="small muted" style="margin:0">Messages are checked on the server and not stored, unless you send feedback.</p>
@@ -232,6 +249,31 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         </div>
         <div id="out" hidden></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECK A QR ============ -->
+<section class="view" id="view-qr" hidden>
+  <div class="wrap single" style="max-width:980px">
+    <div class="hero"><h1>Someone sent a QR code “to pay you”?</h1>
+      <p><b>Scanning a UPI QR code and entering your PIN always sends money.</b> It can never put money into your account. Upload the QR and see exactly where your money would go. ScamShield only reads the code; nothing is paid.</p></div>
+    <div class="panel qrgrid">
+      <div>
+        <div class="drop" id="qrDrop">
+          <p style="margin:0 0 12px"><b>Drop a QR image or screenshot here</b> or</p>
+          <button class="btn" id="qrBtn">Choose an image</button>
+          <input type="file" id="qrFile" accept="image/*" class="sr" tabindex="-1">
+          <p class="small muted" style="margin:12px 0 0">PNG or JPG, up to 5 MB. A clear, straight photo works best.</p>
+        </div>
+        <p class="small muted" style="margin:14px 0 0">Or try a sample:</p>
+        <div class="qrsamples">
+          <button data-qr="/static/qr/refund.png"><img src="/static/qr/refund.png" alt="">“Paytm refund”</button>
+          <button data-qr="/static/qr/olx.png"><img src="/static/qr/olx.png" alt="">OLX buyer</button>
+          <button data-qr="/static/qr/shop.png"><img src="/static/qr/shop.png" alt="">Grocery shop</button>
+        </div>
+      </div>
+      <div id="qrOut" aria-live="polite"><p class="muted">The result appears here.</p></div>
     </div>
   </div>
 </section>
@@ -284,8 +326,11 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast = t => { const el=$('#toast'); el.textContent=t; el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),2200); };
-const COLORS = {scam:'var(--stamp)', suspicious:'var(--amber)', safe:'var(--green)'};
-const STAMP = {scam:'SCAM', suspicious:'CHECK', safe:'LOOKS SAFE'};
+const COLORS = {scam:'var(--stamp)', suspicious:'var(--amber)', promo:'var(--promo)', safe:'var(--green)'};
+const STAMP = {scam:'SCAM', suspicious:'CHECK', promo:'ADVERT', safe:'LOOKS SAFE'};
+const LABEL = {scam:'Scam', suspicious:'Check', promo:'Advert', safe:'Safe'};
+const LVL = {scam:'high', suspicious:'medium', promo:'promo', safe:'low'};
+const risky = v => v==='scam' || v==='suspicious';
 const ADVICE = {
   kyc_bank:"Banks never ask you to update KYC through a link. Open your bank's own app or visit the branch.",
   upi_refund:"You never need a UPI PIN to receive money. A PIN is only for paying. Decline the request.",
@@ -297,9 +342,9 @@ const ADVICE = {
   bill_disconnect:"Electricity and gas companies don't disconnect over a phone call. Pay only through the official app.",
   digital_arrest:"There's no such thing as a 'digital arrest' in Indian law. Hang up, and call 1930 if you've shared anything.",
   investment:"Guaranteed returns are a red flag. Check SEBI registration at sebi.gov.in before investing.",
-  promo_spam:"Likely spam. Don't reply or click any links; block the sender.",
 };
 const SAFE_ADVICE = "No strong warning signs. Still, never share an OTP, PIN or card details over a message.";
+const PROMO_ADVICE = "This looks like ordinary advertising, not a scam. To get fewer of these, register for DND (SMS START 0 to 1909). An 'offer' that asks for a PIN, OTP or a fee first is never genuine.";
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
@@ -309,7 +354,7 @@ function show(v){
   if (v==='model') loadModel();
   if (location.hash.slice(1) !== v) history.replaceState(null,'','#'+v);
 }
-const fromHash = () => { const h = location.hash.slice(1); show(['link','batch','model'].includes(h) ? h : 'check'); };
+const fromHash = () => { const h = location.hash.slice(1); show(['qr','link','batch','model'].includes(h) ? h : 'check'); };
 window.addEventListener('hashchange', fromHash); fromHash();
 
 /* ---------- api ---------- */
@@ -339,7 +384,7 @@ async function check(){
 function annotate(r){
   const t = r.text, marks = new Array(t.length).fill(0); // 1 word, 2 flag, 3 good, 4 link
   const put = (a,b,v) => { for(let i=a;i<b&&i<t.length;i++) marks[i]=Math.max(marks[i],v); };
-  if (r.verdict!=='safe') { const low=t.toLowerCase();
+  if (risky(r.verdict)) { const low=t.toLowerCase();
     (r.top_words||[]).filter(w=>w.weight>0 && !w.term.includes('token') && w.term.length>2).forEach(w=>{const i=low.indexOf(w.term); if(i>=0) put(i,i+w.term.length,1);}); }
   r.red_flags.forEach(f => put(f.span[0], f.span[1], f.safe?3:2));
   (r.links||[]).forEach(l => { if (l.level!=='low'){ const i=t.indexOf(l.url); if(i>=0) put(i,i+l.url.length,4);} });
@@ -356,7 +401,7 @@ function render(r){
   const bad = r.red_flags.filter(f=>!f.safe), good = r.red_flags.filter(f=>f.safe);
   const e = r.entities, ents = [
     ...e.phones.map(x=>['Phone',x]), ...e.upi_ids.map(x=>['UPI ID',x]), ...e.amounts.map(x=>['Amount',x]), ...e.emails.map(x=>['Email',x])];
-  const advice = r.verdict==='safe' ? SAFE_ADVICE : (ADVICE[r.category] || "Don't reply, click links or pay anything until you've verified the sender through an official number.");
+  const advice = r.verdict==='safe' ? SAFE_ADVICE : r.verdict==='promo' ? PROMO_ADVICE : (ADVICE[r.category] || "Don't reply, click links or pay anything until you've verified the sender through an official number.");
   out.innerHTML = `
     <div class="thread">
       <p class="sender">Message from unknown sender</p>
@@ -366,7 +411,7 @@ function render(r){
     <p class="sr">Verdict: ${r.verdict}. Scam risk ${r.risk_score} out of 100.</p>
     <div class="meter">
       <div class="meter-head"><span><b style="color:${COLORS[r.verdict]}">${r.risk_score}</b> <span class="muted">/ 100 scam risk</span></span>
-      <span class="small muted">${r.category_name ? esc(r.category_name) : (r.verdict==='safe'?'Ordinary message':'')}</span></div>
+      <span class="small muted">${r.category_name ? esc(r.category_name) : r.verdict==='safe' ? 'Ordinary message' : r.verdict==='promo' ? 'Advertising' : ''}</span></div>
       <div class="track"><div class="needle" style="left:${r.risk_score}%"></div></div>
       <div class="scale"><span>Safe</span><span>Check carefully</span><span>Scam</span></div>
     </div>
@@ -384,19 +429,34 @@ function render(r){
 
     ${ents.length ? `<div class="section"><h3>What the sender wants you to use</h3><div class="ents">
       ${ents.map(([k,v])=>`<span class="ent"><span>${k}</span>${esc(v)}</span>`).join('')}</div>
-      ${r.verdict!=='safe' && (e.phones.length||e.upi_ids.length) ? '<p class="small muted" style="margin:8px 0 0">Don\'t call or pay these. You can report them at sancharsaathi.gov.in (Chakshu).</p>':''}</div>` : ''}
+      ${risky(r.verdict) && (e.phones.length||e.upi_ids.length) ? '<p class="small muted" style="margin:8px 0 0">Don\'t call or pay these.</p>':''}</div>` : ''}
 
     <div class="section advice"><h3>What to do</h3><p>${esc(advice)}</p>
-      ${r.verdict!=='safe' ? '<p class="small" style="margin:0">Already shared details or paid? Call <a href="tel:1930">1930</a> immediately. The sooner you report, the better the chance of stopping the money.</p>':''}</div>
+      ${risky(r.verdict) ? '<p class="small" style="margin:0">Already shared details or paid? Call <a href="tel:1930">1930</a> immediately. The sooner you report, the better the chance of stopping the money.</p>':''}</div>
+
+    ${r.report ? `<div class="section report"><h3>Report it</h3>
+      <p class="small" style="margin-top:0">Reporting helps get the number blocked. <b>No money lost:</b> paste this into <a href="${r.report.where.not_lost_money.url}" target="_blank" rel="noopener">Chakshu on Sanchar Saathi</a> (messages from the last 30 days). <b>Money lost:</b> call <a href="tel:1930">1930</a> and file at <a href="${r.report.where.lost_money.url}" target="_blank" rel="noopener">cybercrime.gov.in</a>.</p>
+      <div class="row" style="margin-bottom:8px"><input id="repSender" placeholder="Sender number or SMS header (optional)" maxlength="60"><select id="repMedium" aria-label="Received on"><option>SMS</option><option>WhatsApp</option><option>Call</option></select></div>
+      <textarea id="repText" readonly aria-label="Report text">${esc(r.report.text)}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="repCopy" type="button">Copy report</button><span class="small muted">Category to pick: ${esc(r.report.fields.category)}</span></div></div>` : ''}
 
     <div class="fb" id="fb"><span>Was this right?</span><button data-fb="yes">Yes</button><button data-fb="no">No, it's wrong</button></div>
     <p class="meta">Checked in ${r.latency_ms} ms · model ${esc(r.model.kind)} v${esc(r.model.version)} · language model alone: ${Math.round(r.model_probability*100)}%</p>`;
-  out.querySelectorAll('[data-fb]').forEach(b => b.addEventListener('click', async () => {
-    const right = b.dataset.fb==='yes';
-    const correct = right ? (r.verdict==='safe'?'safe':'scam') : (r.verdict==='safe'?'scam':'safe');
+  const sendFb = async correct => {
     try { await api('/api/feedback', {text:r.text, predicted:r.verdict, correct_label:correct}); $('#fb').innerHTML='<span>Thanks, this helps train the next version.</span>'; }
-    catch(e){ toast(e.message); }
+    catch(e){ toast(e.message); } };
+  out.querySelectorAll('[data-fb]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.fb==='yes') return sendFb(risky(r.verdict) ? 'scam' : r.verdict);
+    $('#fb').innerHTML = '<span>What is it really?</span>' + [['scam','A scam'],['promo','An advert'],['safe','A normal message']]
+      .map(([k,l])=>`<button data-fix="${k}">${l}</button>`).join('');
+    $('#fb').querySelectorAll('[data-fix]').forEach(x => x.addEventListener('click', () => sendFb(x.dataset.fix)));
   }));
+  if (r.report) {
+    const refresh = async () => { try { const rep = await api('/api/report', {text:r.text, sender:$('#repSender').value, medium:$('#repMedium').value}); $('#repText').value = rep.text; } catch(e){ toast(e.message); } };
+    let tmr; $('#repSender').addEventListener('input', () => { clearTimeout(tmr); tmr=setTimeout(refresh, 400); });
+    $('#repMedium').addEventListener('change', refresh);
+    $('#repCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#repText').value); toast('Report copied'); } catch { $('#repText').select(); toast('Press Ctrl+C to copy'); } });
+  }
   if (window.innerWidth < 900) $('#result').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -422,6 +482,37 @@ $('#shot').addEventListener('change', async e => {
   finally { btn.disabled=false; btn.textContent='Upload a screenshot'; e.target.value=''; }
 });
 
+/* ---------- QR ---------- */
+const qrDrop=$('#qrDrop');
+$('#qrBtn').addEventListener('click',()=>$('#qrFile').click());
+$('#qrFile').addEventListener('change', e=>{ if(e.target.files[0]) checkQr(e.target.files[0]); e.target.value=''; });
+['dragenter','dragover'].forEach(ev=>qrDrop.addEventListener(ev,e=>{e.preventDefault();qrDrop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>qrDrop.addEventListener(ev,e=>{e.preventDefault();qrDrop.classList.remove('over')}));
+qrDrop.addEventListener('drop', e=>{ const f=e.dataTransfer.files[0]; if(f) checkQr(f); });
+document.querySelectorAll('[data-qr]').forEach(b=>b.addEventListener('click', async ()=>{ const blob = await (await fetch(b.dataset.qr)).blob(); checkQr(blob); }));
+const SEV_ICO = {high:'!', medium:'!', info:'i'};
+async function checkQr(file){
+  $('#qrOut').innerHTML='<p class="muted"><span class="spinner"></span> Reading the code…</p>';
+  try { const fd=new FormData(); fd.append('file', file, 'qr.png'); const r = await api('/api/qr', fd, true); drawQr(r); }
+  catch(e){ $('#qrOut').innerHTML=`<p><b>Couldn't read it.</b> ${esc(e.message)}</p>`; }
+}
+function drawQr(all){
+  const r = all.results.reduce((a,b)=> b.risk_score>a.risk_score ? b : a);
+  const u = r.upi, l = r.link;
+  const title = {scam:'Scam QR', suspicious:'Be careful', safe:'Looks like a normal payment'}[r.verdict] || 'Checked';
+  $('#qrOut').innerHTML = `
+    <div class="meter"><div class="meter-head"><span><b style="color:${COLORS[r.verdict]}">${esc(title)}</b></span><span class="lvl ${LVL[r.verdict]}">${r.risk_score} / 100</span></div>
+      <div class="track"><div class="needle" style="left:${r.risk_score}%"></div></div></div>
+    <p class="qrmeaning">${esc(r.meaning)}</p>
+    ${u ? `<div class="kv"><span>Pays to</span><b>${esc(u.payee_name||'(no name)')}</b><span>UPI ID</span><b>${esc(u.payee_vpa||'none')}</b>
+      ${u.amount?`<span>Amount</span><b>₹${u.amount.toLocaleString('en-IN')}</b>`:''}${u.note?`<span>Note</span><b>${esc(u.note)}</b>`:''}</div>` : ''}
+    ${l ? `<div class="kv"><span>Opens</span><b>${esc(l.domain)}</b></div><ul class="notes">${l.reasons.map(x=>`<li><span class="ico ${l.level==='low'?'ok':''}" aria-hidden="true">${l.level==='low'?'✓':'!'}</span><span>${esc(x)}</span></li>`).join('')}</ul>` : ''}
+    ${r.flags.length ? `<div class="section"><h3>What we noticed</h3><ul class="notes">${r.flags.map(f=>`<li><span class="ico ${f.severity==='info'?'ok':''}" aria-hidden="true">${SEV_ICO[f.severity]}</span><span>${esc(f.label)}</span></li>`).join('')}</ul></div>` : ''}
+    ${r.advice ? `<div class="section advice"><h3>What to do</h3><p>${esc(r.advice)}</p></div>` : ''}
+    ${all.codes_found>1 ? `<p class="small muted">${all.codes_found} codes found; showing the riskiest.</p>` : ''}
+    <p class="small muted" style="word-break:break-all">Inside the code: ${esc(r.payload)}</p>`;
+}
+
 /* ---------- link ---------- */
 $('#goLink').addEventListener('click', checkLink);
 $('#url').addEventListener('keydown', e => { if(e.key==='Enter') checkLink(); });
@@ -438,7 +529,7 @@ async function checkLink(){
 }
 
 /* ---------- batch ---------- */
-const SAMPLE = ["Dear customer your HDFC account will be blocked today. Update KYC: hdfc-kyc.top","Bhai kal match dekhne chalega?","Rs 1,200 debited from A/c XX9911 to Zomato. Not you? Call the number on your card","Congratulations! You won Rs 25,00,000 in KBC lucky draw. Pay Rs 999 processing fee. Call 9123456780","Your OTP for Amazon login is 482913. Do not share it with anyone","Part time job, earn 3000 daily by liking YouTube videos. WhatsApp 9988776655","Mummy ne bola sabzi le aana","Aapke naam pe illegal parcel pakda gaya hai. Cyber crime officer se baat kare 8877665544","Your electricity bill of Rs 840 is generated. Pay via the official app before 20 Dec","Bijli connection aaj raat kat jayega. Turant call kare 9001122334","Meeting moved to 4pm, same link","Pre-approved loan of Rs 5 lakh without CIBIL. Pay Rs 499 file charge to loan.fast@ybl"];
+const SAMPLE = ["Dear customer your HDFC account will be blocked today. Update KYC: hdfc-kyc.top","Bhai kal match dekhne chalega?","Rs 1,200 debited from A/c XX9911 to Zomato. Not you? Call the number on your card","Congratulations! You won Rs 25,00,000 in KBC lucky draw. Pay Rs 999 processing fee. Call 9123456780","Your OTP for Amazon login is 482913. Do not share it with anyone","Part time job, earn 3000 daily by liking YouTube videos. WhatsApp 9988776655","Mummy ne bola sabzi le aana","Aapke naam pe illegal parcel pakda gaya hai. Cyber crime officer se baat kare 8877665544","Your electricity bill of Rs 840 is generated. Pay via the official app before 20 Dec","Bijli connection aaj raat kat jayega. Turant call kare 9001122334","Meeting moved to 4pm, same link","Vi Unlimited pack expires in 3 days. Recharge Rs 299 for 1.5GB/day. bit.ly/ViRC20","मम्मी, मैं शाम 7 बजे तक घर पहुंच जाऊंगा","Pre-approved loan of Rs 5 lakh without CIBIL. Pay Rs 499 file charge to loan.fast@ybl"];
 const drop=$('#drop');
 $('#csvBtn').addEventListener('click',()=>$('#csv').click());
 $('#csv').addEventListener('change', e=>{ if(e.target.files[0]) uploadCsv(e.target.files[0]); e.target.value=''; });
@@ -449,14 +540,14 @@ $('#sampleCsv').addEventListener('click', async e=>{ e.preventDefault(); try{ dr
 async function uploadCsv(f){ const fd=new FormData(); fd.append('file',f); try{ drawBatch(await api('/api/batch/csv',fd,true)); }catch(e){toast(e.message)} }
 function drawBatch(b){
   const max=Math.max(1,...Object.values(b.summary));
-  const rows = [['scam','Scams'],['suspicious','Check carefully'],['safe','Looks safe']];
+  const rows = [['scam','Scams'],['suspicious','Check carefully'],['promo','Adverts'],['safe','Looks safe']];
   window._batch=b;
   $('#batchOut').innerHTML = `<div class="section"><h3>${b.total} messages checked</h3>
     <div class="bars">${rows.map(([k,l])=>`<div class="barrow"><span>${l}</span><div class="barfill" style="width:${(b.summary[k]/max)*100}%;background:${COLORS[k]};min-width:4px"></div><b class="num">${b.summary[k]}</b></div>`).join('')}</div>
     ${Object.keys(b.categories).length?`<p class="small muted">Most common: ${Object.entries(b.categories).sort((a,c)=>c[1]-a[1]).map(([k,v])=>`${esc(k)} (${v})`).join(', ')}</p>`:''}
     <div class="row" style="margin:8px 0 14px"><button class="btn ghost" id="dl">Download results as CSV</button></div>
     <div style="overflow-x:auto"><table><thead><tr><th>Message</th><th>Verdict</th><th class="num">Risk</th></tr></thead><tbody>
-    ${b.results.map(r=>`<tr><td>${esc(r.text)}${r.flags.length?`<div class="small muted">${r.flags.map(esc).join(', ')}</div>`:''}</td><td><span class="lvl ${r.verdict==='scam'?'high':r.verdict==='suspicious'?'medium':'low'}">${r.verdict==='scam'?'Scam':r.verdict==='suspicious'?'Check':'Safe'}</span></td><td class="num">${r.risk_score}</td></tr>`).join('')}
+    ${b.results.map(r=>`<tr><td>${esc(r.text)}${r.flags.length?`<div class="small muted">${r.flags.map(esc).join(', ')}</div>`:''}</td><td><span class="lvl ${LVL[r.verdict]}">${LABEL[r.verdict]}</span></td><td class="num">${r.risk_score}</td></tr>`).join('')}
     </tbody></table></div></div>`;
   $('#dl').addEventListener('click',()=>{
     const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
@@ -476,18 +567,31 @@ async function loadModel(){
     const names = {logreg:'Logistic regression', linear_svm:'Linear SVM (calibrated)', naive_bayes:'Naive Bayes'};
     const [[tn,fp],[fn,tp]] = m.confusion_matrix_unseen.matrix;
     const maxS = Math.max(...m.top_scam_terms.map(t=>t.weight)), maxH = Math.max(...m.top_safe_terms.map(t=>-t.weight));
+    const real = prod.real_india_test, fx = m.real_data_effect, rc = real.confusion.matrix, rl = ['Safe','Advert','Scam'];
     $('#modelOut').innerHTML = `
       <h2>Results on messages it never saw</h2>
       <div class="kpis">
         <div class="kpi"><b>${pct(u.accuracy.mean)}</b><span class="small muted">accuracy on new Indian scam phrasings (±${pct(u.accuracy.std)} over 5 splits)</span></div>
-        <div class="kpi"><b>${pct(prod.sms_spam_test.accuracy)}</b><span class="small muted">accuracy on ${prod.sms_spam_test.n.toLocaleString()} real SMS messages</span></div>
+        <div class="kpi"><b>${pct(real.accuracy)}</b><span class="small muted">right on ${real.n.toLocaleString()} real Indian messages (scam, advert or safe)</span></div>
         <div class="kpi"><b>${prod.latency_ms_per_message.toFixed(2)} ms</b><span class="small muted">per message, on a basic CPU</span></div>
       </div>
 
+      <div class="section"><h3>Tested on real Indian messages</h3>
+      <p class="small muted" style="margin-top:0">${m.datasets.real_india.toLocaleString()} real SMS from Indian phones (bank alerts, OTPs, Airtel/Vi/shopping adverts, chats, job and stock-tip scams), relabelled by hand-checked rules. ${real.n} of them were kept aside for testing, with near-identical messages never split across training and test.</p>
+      <div class="kpis">
+        <div class="kpi"><b>${pct(fx.two_class_v2.ads_called_scam)}</b><span class="small muted">of real adverts were called scams by the old two-label approach</span></div>
+        <div class="kpi"><b>${pct(real.ads_called_scam)}</b><span class="small muted">of real adverts called scams now, with a separate “advert” label</span></div>
+        <div class="kpi"><b>${pct(fx.without_real_data.accuracy)} → ${pct(real.accuracy)}</b><span class="small muted">accuracy on real messages without vs with real training data</span></div>
+      </div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Really ↓ / called →</th>${rl.map(x=>`<th class="num">${x}</th>`).join('')}</tr></thead><tbody>
+      ${rc.map((row,i)=>`<tr><td>${rl[i]}</td>${row.map((v,j)=>`<td class="num" style="${i===j?'font-weight:700':''}">${v}</td>`).join('')}</tr>`).join('')}
+      </tbody></table></div>
+      <p class="small muted">Real scams are rare in this data (${m.datasets.real_india_by_label.scam} in total), so the scam row is small: it catches the obvious ones and misses quieter messages from stock-tip groups. That's the main weakness to fix with more real data.</p></div>
+
       <div class="section"><h3>Three models, same test</h3>
       <p class="small muted" style="margin-top:0">All three were trained and tested on identical data. Logistic regression is used in production: it scored best and can show which words drove each verdict.</p>
-      <div style="overflow-x:auto"><table><thead><tr><th>Model</th><th class="num">Accuracy (new phrasings)</th><th class="num">F1</th><th class="num">F1 (real SMS)</th><th class="num">Calibration error</th></tr></thead><tbody>
-      ${Object.entries(m.comparison).map(([k,r])=>{const x=r.india_unseen_templates_5_splits; return `<tr class="${k===m.production_model?'best':''}"><td>${names[k]||k}${k===m.production_model?' <span class="small muted">(in use)</span>':''}</td><td class="num">${pct(x.accuracy.mean)}</td><td class="num">${x.f1.mean.toFixed(3)}</td><td class="num">${r.sms_spam_test.f1.toFixed(3)}</td><td class="num">${x.brier.mean.toFixed(3)}</td></tr>`}).join('')}
+      <div style="overflow-x:auto"><table><thead><tr><th>Model</th><th class="num">Accuracy (new phrasings)</th><th class="num">F1</th><th class="num">Real Indian (accuracy)</th><th class="num">Calibration error</th></tr></thead><tbody>
+      ${Object.entries(m.comparison).map(([k,r])=>{const x=r.india_unseen_templates_5_splits; return `<tr class="${k===m.production_model?'best':''}"><td>${names[k]||k}${k===m.production_model?' <span class="small muted">(in use)</span>':''}</td><td class="num">${pct(x.accuracy.mean)}</td><td class="num">${x.f1.mean.toFixed(3)}</td><td class="num">${pct(r.real_india_test.accuracy)}</td><td class="num">${x.brier.mean.toFixed(3)}</td></tr>`}).join('')}
       </tbody></table></div><p class="small muted">Calibration error is the Brier score; lower means the percentages can be trusted more.</p></div>
 
       <div class="section"><h3>Where it gets things wrong</h3>
@@ -508,8 +612,8 @@ async function loadModel(){
       </div>
 
       <div class="section"><h3>Data and limits</h3>
-      <p>Trained on ${m.datasets.sms_spam_collection.toLocaleString()} real SMS messages and ${m.datasets.synthetic_india.toLocaleString()} Indian messages generated from ${m.datasets.india_templates} templates, in English and Hinglish. Test sets use whole templates the model never trained on, so it can't score well by memorising phrasings.</p>
-      <p class="muted">The Indian data is synthetic, so real-world accuracy will be lower. Feedback from the “Was this right?” buttons is saved to retrain future versions.</p></div>`;
+      <p>Trained on ${m.datasets.real_india.toLocaleString()} real Indian SMS, ${m.datasets.sms_spam_collection.toLocaleString()} real UK SMS (SMS Spam Collection) and ${m.datasets.synthetic_india.toLocaleString()} Indian messages generated from ${m.datasets.india_templates} templates in English, Hinglish and Hindi. Synthetic test sets use whole templates the model never trained on, so it can't score well by memorising phrasings.</p>
+      <p class="muted">Real scam examples are still few, and the synthetic templates can't cover every new trick. Feedback from the “Was this right?” buttons is saved to retrain future versions.</p></div>`;
   }catch(e){ $('#modelOut').innerHTML='<p>Couldn\'t load the evaluation report. Run <b>python -m scamshield.train</b> on the server.</p>'; }
 }
 </script>

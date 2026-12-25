@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 
-# tesseract powers the "upload a screenshot" feature
-RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr \
+# tesseract (English + Hindi) powers the "upload a screenshot" feature
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-hin \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

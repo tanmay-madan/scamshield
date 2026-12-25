@@ -21,8 +21,9 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import links
+from . import links, qr
 from .model import ScamShield
+from .report import build_report
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = ROOT / "models" / "scamshield.joblib"
@@ -39,7 +40,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 app = FastAPI(
     title="ScamShield API",
     version=ScamShield.version,
-    description="Detects Indian SMS / WhatsApp / UPI scams in English and Hinglish, and explains why.",
+    description="Detects Indian SMS / WhatsApp / UPI scams in English, Hinglish and Hindi, checks UPI QR codes, "
+                "and explains why.",
 )
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -70,7 +72,14 @@ class LinkIn(BaseModel):
 class FeedbackIn(BaseModel):
     text: str = Field(..., max_length=MAX_CHARS)
     predicted: str
-    correct_label: str = Field(..., pattern="^(scam|safe)$")
+    correct_label: str = Field(..., pattern="^(scam|promo|safe)$")
+
+
+class ReportIn(BaseModel):
+    text: str = Field(..., min_length=1, max_length=MAX_CHARS)
+    sender: str = Field("", max_length=60, description="Number or SMS header it came from")
+    received: str = Field("", max_length=40, description="Date and time you got it")
+    medium: str = Field("SMS", pattern="^(SMS|WhatsApp|Call)$")
 
 
 # ------------------------------------------------------------------ helpers
@@ -78,6 +87,8 @@ def _analyze(text: str) -> dict:
     t0 = time.perf_counter()
     r = get_model().analyze(text.strip())
     r["latency_ms"] = round((time.perf_counter() - t0) * 1000, 2)
+    if r["verdict"] in ("scam", "suspicious"):
+        r["report"] = build_report(r)
     return r
 
 
@@ -91,7 +102,7 @@ def _batch(texts: list[str]) -> dict:
         r = model.analyze(t)
         rows.append({"text": t, "verdict": r["verdict"], "risk_score": r["risk_score"],
                      "category_name": r["category_name"], "flags": [f["label"] for f in r["red_flags"] if not f["safe"]]})
-    summary = {v: sum(1 for r in rows if r["verdict"] == v) for v in ("scam", "suspicious", "safe")}
+    summary = {v: sum(1 for r in rows if r["verdict"] == v) for v in ("scam", "suspicious", "promo", "safe")}
     cats: dict[str, int] = {}
     for r in rows:
         if r["category_name"]:
@@ -159,11 +170,29 @@ async def ocr(file: UploadFile = File(...)):
         gray = gray.resize((gray.width * 2, gray.height * 2))
     if sum(gray.resize((50, 50)).getdata()) / 2500 < 110:  # dark-mode screenshot -> invert
         gray = ImageOps.invert(gray)
-    text = pytesseract.image_to_string(gray, lang="eng").strip()
+    langs = "eng+hin" if "hin" in pytesseract.get_languages(config="") else "eng"
+    text = pytesseract.image_to_string(gray, lang=langs).strip()
     text = " ".join(line.strip() for line in text.splitlines() if line.strip())
     if not text:
         raise HTTPException(422, "Couldn't read any text from this image")
     return {"extracted_text": text[:MAX_CHARS], "analysis": _analyze(text[:MAX_CHARS])}
+
+
+@app.post("/api/qr")
+async def qr_check(file: UploadFile = File(...)):
+    """Decode a QR code image and explain what scanning it would really do (nothing is paid)."""
+    data = await file.read()
+    try:
+        return qr.check_image(data, get_model())
+    except qr.QRError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@app.post("/api/report")
+def report(body: ReportIn):
+    """Ready-to-paste text for Chakshu (sancharsaathi.gov.in) or cybercrime.gov.in."""
+    r = _analyze(body.text)
+    return build_report(r, sender=body.sender.strip(), received=body.received.strip(), medium=body.medium)
 
 
 @app.get("/api/insights")

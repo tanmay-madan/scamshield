@@ -13,22 +13,15 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Skip until the project code has landed
-        id: check
-        run: if [ -f requirements-dev.txt ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
       - name: Install
-        if: steps.check.outputs.ready == 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y tesseract-ocr
           pip install -r requirements-dev.txt
       - name: Lint
-        if: steps.check.outputs.ready == 'true'
         run: ruff check src tests --select E,F,W --ignore E501,E702
       - name: Train model
-        if: steps.check.outputs.ready == 'true'
         run: |
           python data/generate_india.py --n 7000
           PYTHONPATH=src python -c "from scamshield.train import train_and_save; train_and_save()"
       - name: Test
-        if: steps.check.outputs.ready == 'true'
         run: python -m pytest -q

@@ -33,6 +33,10 @@ Fake KYC alerts, UPI "refunds", "new number" family emergencies, fake challans, 
 
 ScamShield gives every message one of three verdicts, **scam**, **advert** or **safe**, names the scam type (16 of them), and shows exactly why: the warning signs in the text, the risky links and what to do next.
 
+<p align="center">
+  <img src="docs/showcase.png" alt="ScamShield on desktop and phone" width="100%">
+</p>
+
 ## Features
 
 <table>

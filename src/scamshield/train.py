@@ -61,9 +61,9 @@ def load_india() -> pd.DataFrame:
     csv = DATA / "processed" / "india.csv"
     if not csv.exists():
         import subprocess
-        subprocess.run([sys.executable, str(DATA / "generate_india.py"), "--n", "7000", "--out", str(csv)], check=True)
+        subprocess.run([sys.executable, str(DATA / "generate_india.py"), "--n", "9000", "--out", str(csv)], check=True)
     df = pd.read_csv(csv)
-    df["label"] = np.where(df["label"] == 1, "scam", "safe")
+    df["label"] = np.where(df["label"] == 1, "scam", np.where(df["category"] == "promo", "promo", "safe"))
     return df
 
 

@@ -161,6 +161,62 @@ SCAM = {
         "Double your money in 30 days! SEBI registered (fake proof attached). Invest now {phone}",
         "IPO allotment guaranteed through our institutional account. Deposit {big} to {upi}",
     ],
+    "family_emergency": [
+        "Hi mom, I lost my phone. This is my new number. Please send {amt} on {app} urgently, will explain later",
+        "Papa mera phone kharab ho gaya, ye mera naya number hai. Jaldi {amt} bhej do {upi} pe, baad mein batata hu",
+        "Hello it's me {name}, my old number is not working. Can you transfer {amt} to {upi}? Very urgent, I'll return tonight",
+        "Uncle main {name} ka dost bol raha hu, uska accident ho gaya hai, hospital mein {amt} chahiye abhi, {upi} pe bhejiye",
+        "Didi naya number save kar lo. Ek emergency hai, {amt} {upi} pe bhej do please, ghar pe mat batana",
+        "Hey it's {name} from office. I'm stuck in a meeting, can you buy {small} Google Play gift cards and send me the codes?",
+        "Beta main tumhare papa ka dost hu, unhone bola tha tumhe {amt} bhejna hai, galti se zyada chala gaya, {upi} pe wapas karo",
+        "Mom this is {name}, new number. My UPI is blocked, please pay this bill of {amt} for me {link}",
+    ],
+    "customer_care": [
+        "Your {app} refund of {amt} failed. Our support executive will help. Install AnyDesk and share the 9 digit code",
+        "Dear customer, we are from {bank} customer care. To stop the wrong debit of {amt}, download QuickSupport app and share the screen",
+        "Aapka Flipkart refund {amt} atak gaya hai. Refund ke liye support team ko {phone} pe call kare aur screen share kare",
+        "Amazon support: Your order refund needs bank verification. Call our helpline {phone} and keep your card ready",
+        "Zomato customer care: your refund of {small} is pending, fill this form with card details to receive it {link}",
+        "Hello sir {bank} credit card department se bol rahe hai, card upgrade ke liye card number aur expiry batayiye",
+        "Your complaint has been registered. To get refund of {amt}, pay {small} verification charge to {upi}",
+        "IRCTC refund helpline: ticket cancellation refund {amt} ke liye TeamViewer download kare, executive guide karega",
+    ],
+    "malicious_app": [
+        "{bank} REWARDS: You have {small} reward points expiring today. Install {bank}_Rewards.apk to redeem {link}",
+        "PM Kisan Yojana ki agli kist {amt} aapke khate mein aayegi. Status check karne ke liye PM_Kisan.apk download kare",
+        "You are invited to the wedding of {name}. Open the invitation: Wedding_Card.apk",
+        "Your RTO challan is pending. Download mParivahan.apk from this link to pay and avoid court {link}",
+        "Electricity bill update ke liye ye app install kare: BillUpdate.apk {link}",
+        "Customer support ne APK file bheji hai, install karke apna account verify kare",
+        "Aadhaar update ke liye naya app install kare aur sabhi permission allow kare {link}",
+        "Your {app} KYC is pending. Install the attached KYC_Update.apk and allow SMS access",
+    ],
+    "challan_fastag": [
+        "Your vehicle challan of {small} is pending. Pay today to avoid court case: {link}",
+        "e-Challan: Overspeeding fine {small} unpaid. Licence will be suspended in {hrs} hrs. Pay at {link}",
+        "FASTag KYC pending! Your FASTag will be blacklisted today. Update KYC now {link}",
+        "Aapka gaadi ka challan {small} pending hai, turant {link} pe bhariye nahi to licence cancel",
+        "NHAI: FASTag balance low and KYC expired. Click {link} and enter card details to continue",
+        "Traffic police notice: red light violation fine {small}. Pay within {hrs} hrs at {link}",
+    ],
+    "account_update": [
+        "Your Netflix payment has failed. Update your card details to avoid suspension {link}",
+        "Amazon Prime: your membership is on hold due to a billing issue. Update payment method {link}",
+        "Jio: Your number will be deactivated today because of a failed payment. Update now {link}",
+        "Your {app} account is temporarily locked due to suspicious login. Verify your details {link}",
+        "WhatsApp will be suspended in {hrs} hrs. Verify your account by entering the code at {link}",
+        "Apple ID locked! Confirm your card details within {hrs} hours to unlock {link}",
+        "Your Gmail storage is full. Pay {small} to restore your emails {link}",
+        "DigiLocker: documents will be deleted. Re-verify Aadhaar and bank details at {link}",
+    ],
+    "govt_scheme": [
+        "PM Free Laptop Yojana: register today and get a free laptop. Registration fee {small} {link}",
+        "Free recharge of {small} from the Government of India for all users. Claim now {link}",
+        "Ration card band ho jayega, e-KYC turant kare is link se {link}",
+        "PM Mudra loan {big} approved without guarantee. Pay {small} stamp duty to {upi}",
+        "Government scholarship {amt} sanctioned in your name. Pay {small} processing fee to receive",
+        "Aapke naam pe Pradhan Mantri yojana ka {amt} aaya hai. Lene ke liye bank details bhejiye",
+    ],
 }
 
 SAFE = [
@@ -209,6 +265,35 @@ SAFE = [
     "Aaj office nahi aa paunga, tabiyat theek nahi hai",
     "Your loan application with {bank} is under review. Our branch will contact you. We never ask for fees by SMS",
     "Parcel from {courier} will be delivered today between 2-6 pm",
+    "Hi, this is {name}. I changed my number, please save this one. Will call you in the evening",
+    "Naya number hai ye mera, save kar lena. Baaki sab theek hai",
+    "Your refund of {small} for order cancellation has been credited to your {app} balance. No action needed",
+    "Your e-challan has been paid successfully. Receipt available on the official Parivahan website",
+    "FASTag recharge of {small} successful. Available balance {amt}",
+    "Your Netflix payment of {small} was successful. Thanks for being a member",
+    "Your Amazon refund has been initiated and will reach your account in 3-5 business days",
+    "Mom I reached the hostel, will call after dinner",
+    "Your complaint has been registered with ticket number {otp}. Our team will contact you on the registered number",
+    "PM Kisan: an instalment has been credited to your bank account. Check status on the official pmkisan.gov.in portal",
+]
+
+
+PROMO = [
+    "Jio {small} plan: 2GB/day + unlimited calls for 28 days. Recharge on the MyJio app",
+    "Airtel: Get 20GB extra data with {small} pack. Recharge now on Airtel Thanks app",
+    "Vi: Weekend data rollover is back! Recharge with {small} and enjoy binge-all-night",
+    "Flat 50% off on top brands in the Myntra End of Reason Sale. Shop now on myntra.com",
+    "Big Billion Days are here! Up to 80% off on mobiles. Shop on the Flipkart app",
+    "Zomato: Craving biryani? Get 40% off on your next order with code FEAST40",
+    "Swiggy: Free delivery on your next 3 orders. Order now in the app",
+    "{bank}: Get a pre-approved credit card with lifetime free. Apply on our official website. T&C apply",
+    "Pizza Hut: Buy 1 get 1 free on medium pizzas this Friday. Order in the app",
+    "Reliance Digital: Exchange your old TV and get up to {amt} off. Visit your nearest store",
+    "Lenskart: Buy 1 get 1 free on eyeglasses. Book a free eye test at home",
+    "BigBasket: Fresh fruits at 30% off today. Use code FRESH30 in the app",
+    "Decathlon sale is live! Up to 60% off on sportswear. Visit store or shop online",
+    "Your favourite restaurant has a new menu. Order now on Swiggy and get 20% off",
+    "Sale ends tonight! Extra 10% off with {bank} cards on Amazon",
 ]
 
 
@@ -249,6 +334,14 @@ HINDI_SCAM = {
     ],
     "investment": [
         "हमारे VIP ग्रुप में जुड़ें, रोज़ 10% मुनाफा पक्का। अभी {amt} निवेश करें {link}",
+    ],    "family_emergency": [
+        "मम्मी, मेरा फोन खो गया है। ये मेरा नया नंबर है। जल्दी से {amt} भेज दो, बाद में बताता हूं",
+    ],
+    "malicious_app": [
+        "पीएम किसान योजना की किस्त का स्टेटस देखने के लिए यह ऐप डाउनलोड करें: PM_Kisan.apk",
+    ],
+    "challan_fastag": [
+        "आपका {small} का ई-चालान बकाया है। कोर्ट केस से बचने के लिए आज ही भरें {link}",
     ],
 }
 HINDI_SAFE = [
@@ -280,6 +373,7 @@ def build(n: int, seed: int = 42):
     random.seed(seed)
     templates = [(f"scam_{c}_{i}", c, t) for c, ts in SCAM.items() for i, t in enumerate(ts)]
     templates += [(f"safe_{i}", "safe", t) for i, t in enumerate(SAFE)]
+    templates += [(f"promo_{i}", "promo", t) for i, t in enumerate(PROMO)]
     templates += [(f"hi_scam_{c}_{i}", c, t) for c, ts in HINDI_SCAM.items() for i, t in enumerate(ts)]
     templates += [(f"hi_safe_{i}", "safe", t) for i, t in enumerate(HINDI_SAFE)]
     rows = []
@@ -288,7 +382,7 @@ def build(n: int, seed: int = 42):
         for _ in range(per):
             rows.append({
                 "text": noisy(fill(t)),
-                "label": 0 if cat == "safe" else 1,
+                "label": 0 if cat in ("safe", "promo") else 1,
                 "category": cat,
                 "template_id": tid,
                 "source": "synthetic_india",

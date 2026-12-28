@@ -20,10 +20,10 @@
 <br>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="ScamShield catching a Hinglish UPI scam" width="880">
+  <img src="docs/demo.gif" alt="ScamShield catching a Hinglish UPI scam" width="800">
 </p>
 
-<p align="center"><sub>A Hinglish "cashback" message caught in real time: UPI PIN request, look-alike paytm link, risk 100.</sub></p>
+<p align="center"><sub>A Hinglish "cashback" message caught in real time: the UPI PIN request is marked, the risk climbs to 100 and the next steps appear.</sub></p>
 
 <br>
 

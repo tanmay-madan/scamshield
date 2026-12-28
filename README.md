@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://huggingface.co/spaces/Tanmaymadan2724/scamshield"><img src="https://img.shields.io/badge/Try_the_live_demo-c4122f?style=for-the-badge" alt="Try the live demo"></a>
   <a href="#get-started-in-one-minute"><img src="https://img.shields.io/badge/Get_started-14284a?style=for-the-badge" alt="Get started"></a>
   <a href="#api"><img src="https://img.shields.io/badge/API_reference-4a5d7a?style=for-the-badge" alt="API reference"></a>
   <a href="#how-it-works"><img src="https://img.shields.io/badge/How_it_works-4a5d7a?style=for-the-badge" alt="How it works"></a>
@@ -119,7 +120,7 @@ git clone https://github.com/tanmay-madan/scamshield.git && cd scamshield
 make install && make train && make run
 ```
 
-Open http://localhost:8000. Run `make test` for the 67 tests, or `make docker` to run everything, OCR included, at http://localhost:7860. To host it for free, push the repository to a Hugging Face Docker Space.
+Open http://localhost:8000. Run `make test` for the 74 tests, or `make docker` to run everything, OCR included, at http://localhost:7860. The [live demo](https://huggingface.co/spaces/Tanmaymadan2724/scamshield) runs on a free Hugging Face Space.
 
 ## API
 

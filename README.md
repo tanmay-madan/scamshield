@@ -20,10 +20,10 @@
 <br>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="ScamShield catching a Hinglish UPI scam" width="880">
+  <img src="docs/demo.gif" alt="ScamShield catching a Hinglish UPI scam" width="800">
 </p>
 
-<p align="center"><sub>A Hinglish "cashback" message caught in real time: UPI PIN request, look-alike paytm link, risk 100.</sub></p>
+<p align="center"><sub>A Hinglish "cashback" message caught in real time: the UPI PIN request is marked, the risk climbs to 100 and the next steps appear.</sub></p>
 
 <br>
 
@@ -32,6 +32,10 @@
 Fake KYC alerts, UPI "refunds", "new number" family emergencies, fake challans, APK files and "digital arrest" threats reach Indian phones every day, written in English, Hinglish or Hindi. Generic spam filters weren't built for them, and they can't tell a scam from an ordinary Airtel offer.
 
 ScamShield gives every message one of three verdicts, **scam**, **advert** or **safe**, names the scam type (16 of them), and shows exactly why: the warning signs in the text, the risky links and what to do next.
+
+<p align="center">
+  <img src="docs/showcase.png" alt="ScamShield on desktop and phone" width="100%">
+</p>
 
 ## Features
 

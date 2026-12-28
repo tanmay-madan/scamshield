@@ -229,6 +229,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
           <button class="chip" data-ex="Your package could not be delivered. Pay Rs 25 redelivery fee at indiapost.in-track.xyz">Parcel fee</button>
           <button class="chip" data-ex="प्रिय ग्राहक, आपका SBI खाता आज बंद हो जाएगा। तुरंत KYC अपडेट करें sbi-kyc-update.xyz">Hindi KYC scam</button>
           <button class="chip" data-ex="Mam OLX pe aapka sofa le raha hu, advance 5000 bhejne ke liye QR scan karke PIN daal do">QR “payment”</button>
+          <button class="chip" data-ex="Hi mom, I lost my phone. This is my new number. Please send 8000 on GPay urgently, will explain later">New number</button>
+          <button class="chip" data-ex="SBI Rewards: 7,250 points expiring today. Install SBI_REWARDS.apk to redeem now">APK file</button>
+          <button class="chip" data-ex="Your traffic challan of Rs 2,000 is unpaid. Pay now to avoid court: echallan-pay.online/dl">Fake challan</button>
           <button class="chip" data-ex="Rs 450 debited from A/c XX4421 on 12/12 to Swiggy. Not you? Call the number on the back of your card">Real bank alert</button>
           <button class="chip" data-ex="Lenskart Diwali Sale is live! Buy 1 Get 1 Free with up to 40% off on eyeglasses. Shop now lenskart.com">Shop advert</button>
           <button class="chip" data-ex="Bhai kal Jaipur pahunch raha hu, station pe mil lena">Friend</button>
@@ -342,6 +345,12 @@ const ADVICE = {
   bill_disconnect:"Electricity and gas companies don't disconnect over a phone call. Pay only through the official app.",
   digital_arrest:"There's no such thing as a 'digital arrest' in Indian law. Hang up, and call 1930 if you've shared anything.",
   investment:"Guaranteed returns are a red flag. Check SEBI registration at sebi.gov.in before investing.",
+  family_emergency:"Call the person on their old number or ask a question only they would know before sending any money.",
+  customer_care:"Real support never asks you to install AnyDesk, TeamViewer or any screen-sharing app. Find the helpline on the company's official website.",
+  malicious_app:"Never install an .apk file sent in a message. Install apps only from the Play Store, and check the developer name.",
+  challan_fastag:"Check and pay challans only on echallan.parivahan.gov.in, and FASTag on your bank's or NHAI's official app.",
+  account_update:"Open the app or website yourself to check your account. Don't use links in messages to enter card details.",
+  govt_scheme:"Government schemes never charge a fee by SMS. Check on the official myscheme.gov.in or the scheme's .gov.in site.",
 };
 const SAFE_ADVICE = "No strong warning signs. Still, never share an OTP, PIN or card details over a message.";
 const PROMO_ADVICE = "This looks like ordinary advertising, not a scam. To get fewer of these, register for DND (SMS START 0 to 1909). An 'offer' that asks for a PIN, OTP or a fee first is never genuine.";
@@ -385,7 +394,11 @@ function annotate(r){
   const t = r.text, marks = new Array(t.length).fill(0); // 1 word, 2 flag, 3 good, 4 link
   const put = (a,b,v) => { for(let i=a;i<b&&i<t.length;i++) marks[i]=Math.max(marks[i],v); };
   if (risky(r.verdict)) { const low=t.toLowerCase();
-    (r.top_words||[]).filter(w=>w.weight>0 && !w.term.includes('token') && w.term.length>2).forEach(w=>{const i=low.indexOf(w.term); if(i>=0) put(i,i+w.term.length,1);}); }
+    (r.top_words||[]).filter(w=>w.weight>0 && !w.term.includes('token') && w.term.length>2).forEach(w=>{
+      // match whole words only, so "hai" doesn't light up inside "chahiye"
+      const esc=w.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const m=new RegExp('(^|[^\\p{L}\\p{N}])('+esc+')(?![\\p{L}\\p{N}])','u').exec(low);
+      if(m){const i=m.index+m[1].length; put(i,i+w.term.length,1);} }); }
   r.red_flags.forEach(f => put(f.span[0], f.span[1], f.safe?3:2));
   (r.links||[]).forEach(l => { if (l.level!=='low'){ const i=t.indexOf(l.url); if(i>=0) put(i,i+l.url.length,4);} });
   const cls = {1:'word',2:'flag',3:'good',4:'flag link'};

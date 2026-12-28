@@ -42,8 +42,27 @@ CATEGORY_NAMES = {
     "bill_disconnect": "Fake electricity / gas disconnection",
     "digital_arrest": "'Digital arrest' / police impersonation",
     "investment": "Fake investment / trading tips",
+    "family_emergency": "'New number' / family emergency",
+    "customer_care": "Fake customer care / remote access",
+    "malicious_app": "Malicious app (APK) download",
+    "challan_fastag": "Fake traffic challan / FASTag",
+    "account_update": "Fake payment or account update",
+    "govt_scheme": "Fake government scheme",
 }
 CLASSES = ("safe", "promo", "scam")
+
+# Everyday filler words (English and Hinglish). They can carry weight inside the model, but
+# highlighting them as "suspicious" to a user would look wrong, so explanations skip them.
+FILLER = frozenset("""
+a an the and or but if of to in on at by for from with as is are was were be been being am it its this that these
+those you your yours we our us i me my he she they them his her their there here what which who whom when where
+why how all any some no not only just so than too very can will would should could may might must do does did done
+has have had having get got please pls ok okay hi hello dear sir madam mam ji now today then also up out into over
+hai hain ho hu hoon tha thi the ka ki ke ko se me mein par pe aur ya bhi to toh na nahi hi kar karo kare karein
+karne kiya liye lie wala wali wale ye yeh wo woh is us aap aapka aapki aapke apna apni apne tum tumhara mera meri
+mere hum hamara kya kab kaise kahan abhi jab tab sab kuch bahut ek do teen
+""".split())
+INTERNAL_TOKENS = ("urltoken", "phonetoken", "moneytoken")
 
 
 def _clean(t: str) -> str:
@@ -55,7 +74,7 @@ def _clean(t: str) -> str:
 
 
 class ScamShield:
-    version = "3.0.0"
+    version = "3.1.0"
 
     def __init__(self, kind: str = "logreg"):
         self.kind = kind
@@ -150,8 +169,14 @@ class ScamShield:
         coef = self.scam_coef()[: len(self.word.vocabulary_)]
         contrib = w.multiply(coef).tocoo()
         vocab = self.word.get_feature_names_out()
-        items = sorted(zip(contrib.col, contrib.data), key=lambda x: -abs(x[1]))[:k]
-        return [{"term": str(vocab[i]), "weight": round(float(v), 3)} for i, v in items if abs(v) > 0.01]
+        def meaningful(term: str) -> bool:
+            words = term.split()
+            return (not any(tok in term.lower() for tok in INTERNAL_TOKENS)
+                    and not all(w in FILLER for w in words) and len(term) > 2)
+
+        items = sorted(((i, v) for i, v in zip(contrib.col, contrib.data) if meaningful(str(vocab[i]))),
+                       key=lambda x: -abs(x[1]))[:k]
+        return [{"term": str(vocab[i]), "weight": round(float(v), 3)} for i, v in items if abs(v) > 0.02]
 
     def scam_coef(self) -> np.ndarray:
         """Weights pushing toward "scam" (logistic regression only)."""

@@ -53,7 +53,7 @@ FLAGS: list[Flag] = [
          _p(r"\b(cbi|police|trai|cyber ?crime|customs|money laundering|illegal|income tax officer|ed notice)\b",
             r"पुलिस|सीबीआई|साइबर क्राइम|मनी लॉन्ड्रिंग|अवैध")),
     Flag("personal_info", "Asks for bank / Aadhaar / PAN details",
-         _p(r"\b(bank details|aadhaar|pan\b|card number|cvv|re-?verify|verify your identity|kyc)\b",
+         _p(r"\b(bank details|card details|aadhaar|pan\b|card number|cvv|expiry date|re-?verify|verify your identity|kyc)\b",
             r"आधार|पैन|केवाईसी|बैंक विवरण")),
     Flag("call_number", "Pushes you to call / WhatsApp an unknown number",
          _p(r"\b(call|whatsapp|contact|press \d)\b.{0,20}(\+?91)?[6-9]\d{9}|press \d")),
@@ -61,6 +61,15 @@ FLAGS: list[Flag] = [
          _p(r"\b(scan)\b.{0,25}\bqr\b.{0,50}\b(receive|get|paane|milenge|refund|cashback|credit)|"
             r"\bqr\b.{0,30}\bscan\b.{0,40}\b(receive|paane|milenge|pin)",
             r"QR.{0,20}स्कैन.{0,40}(पाने|पिन|मिलेंगे)")),
+    Flag("new_number", "Claims to be someone you know on a new number and asks for money",
+         _p(r"\b(new number|naya number|number (has )?changed|old number .{0,15}not working|lost my phone|"
+            r"phone (kho|kharab|toot|chori))\b.{0,150}\b(send|bhej|bhejo|transfer|pay|upi|gift ?cards?|wapas)\b",
+            r"नया नंबर.{0,120}(भेज|पैसे)")),
+    Flag("remote_app", "Asks you to install a screen-sharing app (AnyDesk, TeamViewer ...)",
+         _p(r"\b(any ?desk|team ?viewer|quick ?support|rust ?desk|screen ?share|share (the |your )?screen)\b")),
+    Flag("apk_file", "Sends an app file (.apk) to install outside the Play Store",
+         _p(r"\.apk\b|\bapk (file|bheji|download)|allow (all |sms )?(permissions?|access)|sabhi permission",
+            r"\.apk")),
     Flag("never_share", "Includes a standard 'never share OTP' safety line",
          _p(r"\b(do not|don't|never) (share|asks?)\b", r"साझा न करें|शेयर न करें"), safe=True),
 ]

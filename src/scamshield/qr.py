@@ -36,6 +36,8 @@ KNOWN_HANDLES = {
     "freecharge", "airtel", "jio", "slice", "waaxis", "wahdfcbank", "wasbi", "waicici", "naviaxis", "superyes",
     "timecosmos", "abfspay", "mbk", "ikwik", "aubank", "dbs", "federal", "rbl", "equitas",
 }
+# Payee IDs that shop QRs from PhonePe, Paytm, BharatPe and Google Pay for Business use
+MERCHANT_VPA = re.compile(r"(?i)^(q\d{6,}|paytmqr|bharatpe|bpe)|@okbiz")
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 
@@ -94,7 +96,7 @@ def check_upi(upi: dict) -> dict:
     flags = []
     vpa, name, note = upi["payee_vpa"], upi["payee_name"], upi["note"]
     handle = vpa.rsplit("@", 1)[-1].lower() if "@" in vpa else ""
-    merchant = bool(upi["merchant_code"]) and upi["merchant_code"] not in {"0000", "0"}
+    merchant = (bool(upi["merchant_code"]) and upi["merchant_code"] not in {"0000", "0"}) or bool(MERCHANT_VPA.search(vpa))
     to_whom = f"{name} ({vpa})" if name else vpa or "an unknown UPI ID"
     amount = f"{_rupees(upi['amount'])} " if upi["amount"] else "money "
     meaning = f"Scanning this and entering your PIN SENDS {amount}from your account to {to_whom}."
@@ -108,20 +110,26 @@ def check_upi(upi: dict) -> dict:
         flags.append({"key": "impersonation", "severity": "high",
                       "label": f"Name claims to be \"{brand.group(0)}\" but the money goes to a personal UPI ID"})
     if upi["amount"]:
-        sev = "high" if upi["amount"] >= 10_000 else "medium"
-        flags.append({"key": "preset_amount", "severity": sev,
-                      "label": f"The amount is already filled in: {_rupees(upi['amount'])}"})
+        amt = _rupees(upi["amount"])
+        if merchant:  # shops fill in the bill amount; that's normal
+            flags.append({"key": "preset_amount", "severity": "info",
+                          "label": f"The shop filled in the amount: {amt}. Check it matches your bill"})
+        else:
+            sev = "high" if upi["amount"] >= 10_000 else "medium" if upi["amount"] >= 2_000 else "info"
+            flags.append({"key": "preset_amount", "severity": sev, "label": f"The amount is already filled in: {amt}"})
     if upi["action"] == "collect":
         flags.append({"key": "collect", "severity": "high", "label": "It is a payment request to take money from you"})
     if not vpa or "@" not in vpa:
         flags.append({"key": "no_vpa", "severity": "medium", "label": "No valid UPI ID inside the code"})
-    elif handle not in KNOWN_HANDLES:
-        flags.append({"key": "odd_handle", "severity": "medium", "label": f"Unusual UPI handle \"@{handle}\""})
-    if re.search(r"\d{6,}", vpa.split("@")[0]):
+    elif not re.fullmatch(r"[a-z][a-z0-9.]{1,30}", handle):
+        flags.append({"key": "odd_handle", "severity": "medium", "label": f"Malformed UPI handle \"@{handle}\""})
+    elif handle not in KNOWN_HANDLES and not merchant:  # new banks and apps add handles all the time
+        flags.append({"key": "odd_handle", "severity": "info", "label": f"Less common UPI handle \"@{handle}\""})
+    if not merchant and re.search(r"\d{6,}", vpa.split("@")[0]):
         flags.append({"key": "number_vpa", "severity": "info",
                       "label": "The UPI ID is a phone number or long number: a person, not a shop"})
     if merchant:
-        flags.append({"key": "merchant", "severity": "info", "label": "Registered merchant QR (has a merchant code)"})
+        flags.append({"key": "merchant", "severity": "info", "label": "Shop (merchant) QR"})
 
     sev = {f["severity"] for f in flags}
     if "high" in sev:

@@ -31,6 +31,12 @@ CHAKSHU_CATEGORY = {
     "investment": "Fake investment / trading",
     "delivery_customs": "Any other suspected fraud",
     "otp_theft": "Any other suspected fraud",
+    "family_emergency": "Impersonation as Government official / relative",
+    "customer_care": "Impersonation as Government official / relative",
+    "malicious_app": "Any other suspected fraud",
+    "challan_fastag": "Any other suspected fraud",
+    "account_update": "KYC expiry or update of bank account / payment wallet / SIM / gas connection / electricity connection",
+    "govt_scheme": "Online job / lottery / gifts / loan offer",
 }
 
 

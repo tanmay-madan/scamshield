@@ -1,9 +1,9 @@
 {
   "production_model": "logreg",
-  "train_size_final": 14066,
+  "train_size_final": 15986,
   "datasets": {
     "sms_spam_collection": 5572,
-    "synthetic_india": 6900,
+    "synthetic_india": 8820,
     "real_india": 1594,
     "real_india_by_label": {
       "safe": 866,
@@ -12,42 +12,42 @@
     },
     "real_india_test": 667,
     "handwritten_eval": 30,
-    "india_templates": 138
+    "india_templates": 210
   },
   "comparison": {
     "logreg": {
       "india_unseen_templates_5_splits": {
         "accuracy": {
-          "mean": 0.9619,
-          "std": 0.0285
+          "mean": 0.9735,
+          "std": 0.0174
         },
         "precision": {
-          "mean": 0.993,
-          "std": 0.0059
+          "mean": 0.9854,
+          "std": 0.0063
         },
         "recall": {
-          "mean": 0.9188,
-          "std": 0.0648
+          "mean": 0.9613,
+          "std": 0.0346
         },
         "f1": {
-          "mean": 0.9533,
-          "std": 0.0359
+          "mean": 0.9728,
+          "std": 0.0183
         },
         "brier": {
-          "mean": 0.0299,
-          "std": 0.0151
+          "mean": 0.0295,
+          "std": 0.0126
         }
       },
       "india_category_accuracy": {
-        "mean": 0.6632,
-        "std": 0.0953
+        "mean": 0.5652,
+        "std": 0.0625
       },
       "real_india_test": {
         "n": 667,
-        "accuracy": 0.985,
-        "macro_f1": 0.85,
+        "accuracy": 0.9835,
+        "macro_f1": 0.8368,
         "ads_called_scam": 0.0,
-        "normal_called_scam": 0.0054,
+        "normal_called_scam": 0.0082,
         "confusion": {
           "labels": [
             "safe",
@@ -56,13 +56,13 @@
           ],
           "matrix": [
             [
-              363,
-              2,
-              2
+              361,
+              3,
+              3
             ],
             [
-              2,
-              290,
+              1,
+              291,
               0
             ],
             [
@@ -74,12 +74,12 @@
         },
         "scam_vs_rest": {
           "n": 667,
-          "accuracy": 0.9895,
-          "precision": 0.6,
+          "accuracy": 0.991,
+          "precision": 0.75,
           "recall": 0.375,
-          "f1": 0.4615,
-          "brier": 0.0066,
-          "roc_auc": 0.9917
+          "f1": 0.5,
+          "brier": 0.0072,
+          "roc_auc": 0.9875
         }
       },
       "sms_spam_test": {
@@ -88,8 +88,8 @@
         "precision": 1.0,
         "recall": 0.9091,
         "f1": 0.9524,
-        "brier": 0.0042,
-        "roc_auc": 0.9931,
+        "brier": 0.0039,
+        "roc_auc": 0.9933,
         "three_class": {
           "n": 1115,
           "accuracy": 0.991,
@@ -124,48 +124,48 @@
       },
       "handwritten": {
         "n": 30,
-        "accuracy": 0.9667,
+        "accuracy": 1.0,
         "precision": 1.0,
-        "recall": 0.9286,
-        "f1": 0.963,
-        "brier": 0.0195,
+        "recall": 1.0,
+        "f1": 1.0,
+        "brier": 0.0019,
         "roc_auc": 1.0
       },
-      "latency_ms_per_message": 0.167
+      "latency_ms_per_message": 0.182
     },
     "linear_svm": {
       "india_unseen_templates_5_splits": {
         "accuracy": {
-          "mean": 0.9256,
-          "std": 0.0193
+          "mean": 0.9549,
+          "std": 0.0221
         },
         "precision": {
-          "mean": 0.9995,
-          "std": 0.0009
+          "mean": 0.9942,
+          "std": 0.0024
         },
         "recall": {
-          "mean": 0.8292,
-          "std": 0.0445
+          "mean": 0.9152,
+          "std": 0.0439
         },
         "f1": {
-          "mean": 0.9058,
-          "std": 0.0265
+          "mean": 0.9525,
+          "std": 0.0237
         },
         "brier": {
-          "mean": 0.0506,
-          "std": 0.0098
+          "mean": 0.049,
+          "std": 0.0159
         }
       },
       "india_category_accuracy": {
-        "mean": 0.6632,
-        "std": 0.0953
+        "mean": 0.5652,
+        "std": 0.0625
       },
       "real_india_test": {
         "n": 667,
-        "accuracy": 0.9775,
-        "macro_f1": 0.7293,
+        "accuracy": 0.973,
+        "macro_f1": 0.7194,
         "ads_called_scam": 0.0,
-        "normal_called_scam": 0.0,
+        "normal_called_scam": 0.0027,
         "confusion": {
           "labels": [
             "safe",
@@ -174,13 +174,13 @@
           ],
           "matrix": [
             [
-              363,
-              4,
-              0
+              361,
+              5,
+              1
             ],
             [
-              4,
-              288,
+              5,
+              287,
               0
             ],
             [
@@ -192,26 +192,26 @@
         },
         "scam_vs_rest": {
           "n": 667,
-          "accuracy": 0.9895,
-          "precision": 1.0,
+          "accuracy": 0.988,
+          "precision": 0.5,
           "recall": 0.125,
-          "f1": 0.2222,
-          "brier": 0.0117,
-          "roc_auc": 0.8809
+          "f1": 0.2,
+          "brier": 0.0224,
+          "roc_auc": 0.7821
         }
       },
       "sms_spam_test": {
         "n": 1115,
-        "accuracy": 0.9901,
+        "accuracy": 0.9946,
         "precision": 1.0,
-        "recall": 0.8,
-        "f1": 0.8889,
-        "brier": 0.0078,
-        "roc_auc": 0.9771,
+        "recall": 0.8909,
+        "f1": 0.9423,
+        "brier": 0.0072,
+        "roc_auc": 0.9807,
         "three_class": {
           "n": 1115,
-          "accuracy": 0.9803,
-          "macro_f1": 0.9329,
+          "accuracy": 0.9821,
+          "macro_f1": 0.9475,
           "ads_called_scam": 0.0,
           "normal_called_scam": 0.0,
           "confusion": {
@@ -227,132 +227,14 @@
                 0
               ],
               [
-                13,
-                82,
+                15,
+                80,
                 0
               ],
               [
+                2,
                 3,
-                6,
-                46
-              ]
-            ]
-          }
-        }
-      },
-      "handwritten": {
-        "n": 30,
-        "accuracy": 0.9333,
-        "precision": 1.0,
-        "recall": 0.8571,
-        "f1": 0.9231,
-        "brier": 0.0442,
-        "roc_auc": 1.0
-      },
-      "latency_ms_per_message": 0.2
-    },
-    "naive_bayes": {
-      "india_unseen_templates_5_splits": {
-        "accuracy": {
-          "mean": 0.8671,
-          "std": 0.0319
-        },
-        "precision": {
-          "mean": 0.7754,
-          "std": 0.0355
-        },
-        "recall": {
-          "mean": 0.98,
-          "std": 0.04
-        },
-        "f1": {
-          "mean": 0.8653,
-          "std": 0.032
-        },
-        "brier": {
-          "mean": 0.1217,
-          "std": 0.0265
-        }
-      },
-      "india_category_accuracy": {
-        "mean": 0.6632,
-        "std": 0.0953
-      },
-      "real_india_test": {
-        "n": 667,
-        "accuracy": 0.934,
-        "macro_f1": 0.7146,
-        "ads_called_scam": 0.0034,
-        "normal_called_scam": 0.0327,
-        "confusion": {
-          "labels": [
-            "safe",
-            "promo",
-            "scam"
-          ],
-          "matrix": [
-            [
-              349,
-              6,
-              12
-            ],
-            [
-              20,
-              271,
-              1
-            ],
-            [
-              3,
-              2,
-              3
-            ]
-          ]
-        },
-        "scam_vs_rest": {
-          "n": 667,
-          "accuracy": 0.976,
-          "precision": 0.2143,
-          "recall": 0.375,
-          "f1": 0.2727,
-          "brier": 0.0216,
-          "roc_auc": 0.7978
-        }
-      },
-      "sms_spam_test": {
-        "n": 1115,
-        "accuracy": 0.9892,
-        "precision": 0.9216,
-        "recall": 0.8545,
-        "f1": 0.8868,
-        "brier": 0.0098,
-        "roc_auc": 0.9795,
-        "three_class": {
-          "n": 1115,
-          "accuracy": 0.9731,
-          "macro_f1": 0.9096,
-          "ads_called_scam": 0.0316,
-          "normal_called_scam": 0.0021,
-          "confusion": {
-            "labels": [
-              "safe",
-              "promo",
-              "scam"
-            ],
-            "matrix": [
-              [
-                963,
-                0,
-                2
-              ],
-              [
-                17,
-                75,
-                3
-              ],
-              [
-                4,
-                4,
-                47
+                50
               ]
             ]
           }
@@ -364,19 +246,137 @@
         "precision": 1.0,
         "recall": 0.9286,
         "f1": 0.963,
-        "brier": 0.0143,
+        "brier": 0.0246,
         "roc_auc": 1.0
       },
-      "latency_ms_per_message": 0.195
+      "latency_ms_per_message": 0.169
+    },
+    "naive_bayes": {
+      "india_unseen_templates_5_splits": {
+        "accuracy": {
+          "mean": 0.8431,
+          "std": 0.0456
+        },
+        "precision": {
+          "mean": 0.7907,
+          "std": 0.0536
+        },
+        "recall": {
+          "mean": 0.9387,
+          "std": 0.0369
+        },
+        "f1": {
+          "mean": 0.8575,
+          "std": 0.0394
+        },
+        "brier": {
+          "mean": 0.1351,
+          "std": 0.0388
+        }
+      },
+      "india_category_accuracy": {
+        "mean": 0.5652,
+        "std": 0.0625
+      },
+      "real_india_test": {
+        "n": 667,
+        "accuracy": 0.928,
+        "macro_f1": 0.6593,
+        "ads_called_scam": 0.0068,
+        "normal_called_scam": 0.0272,
+        "confusion": {
+          "labels": [
+            "safe",
+            "promo",
+            "scam"
+          ],
+          "matrix": [
+            [
+              347,
+              10,
+              10
+            ],
+            [
+              19,
+              271,
+              2
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ]
+        },
+        "scam_vs_rest": {
+          "n": 667,
+          "accuracy": 0.973,
+          "precision": 0.0833,
+          "recall": 0.125,
+          "f1": 0.1,
+          "brier": 0.0229,
+          "roc_auc": 0.7877
+        }
+      },
+      "sms_spam_test": {
+        "n": 1115,
+        "accuracy": 0.9892,
+        "precision": 0.9388,
+        "recall": 0.8364,
+        "f1": 0.8846,
+        "brier": 0.0099,
+        "roc_auc": 0.9773,
+        "three_class": {
+          "n": 1115,
+          "accuracy": 0.9749,
+          "macro_f1": 0.9151,
+          "ads_called_scam": 0.0211,
+          "normal_called_scam": 0.001,
+          "confusion": {
+            "labels": [
+              "safe",
+              "promo",
+              "scam"
+            ],
+            "matrix": [
+              [
+                963,
+                1,
+                1
+              ],
+              [
+                15,
+                78,
+                2
+              ],
+              [
+                4,
+                5,
+                46
+              ]
+            ]
+          }
+        }
+      },
+      "handwritten": {
+        "n": 30,
+        "accuracy": 0.9667,
+        "precision": 0.9333,
+        "recall": 1.0,
+        "f1": 0.9655,
+        "brier": 0.0297,
+        "roc_auc": 1.0
+      },
+      "latency_ms_per_message": 0.174
     }
   },
   "real_data_effect": {
     "without_real_data": {
       "n": 667,
-      "accuracy": 0.7436,
-      "macro_f1": 0.5339,
-      "ads_called_scam": 0.4589,
-      "normal_called_scam": 0.0082,
+      "accuracy": 0.7661,
+      "macro_f1": 0.5553,
+      "ads_called_scam": 0.4349,
+      "normal_called_scam": 0.0136,
       "confusion": {
         "labels": [
           "safe",
@@ -385,25 +385,25 @@
         ],
         "matrix": [
           [
-            360,
-            4,
-            3
+            357,
+            5,
+            5
           ],
           [
-            24,
-            134,
-            134
+            13,
+            152,
+            127
           ],
           [
-            6,
-            0,
+            5,
+            1,
             2
           ]
         ]
       }
     },
     "two_class_v2": {
-      "ads_called_scam": 0.9863
+      "ads_called_scam": 0.9932
     }
   },
   "confusion_matrix_unseen": {
@@ -413,156 +413,156 @@
     ],
     "matrix": [
       [
-        1704,
-        6
+        1719,
+        13
       ],
       [
-        95,
-        460
+        69,
+        658
       ]
     ]
   },
   "category_accuracy_unseen": {
+    "account_update": 0.833,
     "bill_disconnect": 0.0,
+    "challan_fastag": 0.0,
+    "customer_care": 0.548,
     "delivery_customs": 0.0,
     "digital_arrest": 1.0,
-    "investment": 0.0,
-    "job_task": 0.86,
-    "kyc_bank": 0.0,
-    "loan_app": 0.76,
-    "lottery_prize": 1.0,
+    "family_emergency": 0.0,
+    "govt_scheme": 0.0,
+    "investment": 0.976,
+    "job_task": 1.0,
+    "kyc_bank": 1.0,
+    "loan_app": 0.929,
+    "lottery_prize": 0.0,
+    "malicious_app": 1.0,
     "otp_theft": 1.0,
-    "upi_refund": 1.0
+    "upi_refund": 0.0
   },
-  "handwritten_errors": [
-    {
-      "text": "Your Netflix subscription has expired. Update payment details to continue: netflx-billing.site",
-      "label": 1,
-      "p": 0.251
-    }
-  ],
+  "handwritten_errors": [],
   "top_scam_terms": [
     {
       "term": "claim",
-      "weight": 2.235
+      "weight": 2.305
     },
     {
       "term": "cash",
-      "weight": 1.759
+      "weight": 1.63
     },
     {
       "term": "shares",
-      "weight": 1.621
-    },
-    {
-      "term": "selected",
-      "weight": 0.982
-    },
-    {
-      "term": "to claim",
-      "weight": 0.981
-    },
-    {
-      "term": "limited",
-      "weight": 0.949
-    },
-    {
-      "term": "otp",
-      "weight": 0.886
+      "weight": 1.512
     },
     {
       "term": "pay",
-      "weight": 0.845
+      "weight": 1.259
+    },
+    {
+      "term": "to claim",
+      "weight": 0.946
+    },
+    {
+      "term": "selected",
+      "weight": 0.931
     },
     {
       "term": "loan",
-      "weight": 0.835
+      "weight": 0.882
+    },
+    {
+      "term": "hai",
+      "weight": 0.878
     },
     {
       "term": "to receive",
-      "weight": 0.831
+      "weight": 0.838
     },
     {
-      "term": "stock",
-      "weight": 0.829
+      "term": "limited",
+      "weight": 0.833
     },
     {
-      "term": "online",
-      "weight": 0.817
+      "term": "refund",
+      "weight": 0.784
     },
     {
       "term": "fraud",
-      "weight": 0.815
+      "weight": 0.767
     },
     {
-      "term": "sent",
-      "weight": 0.793
+      "term": "stock",
+      "weight": 0.767
     },
     {
-      "term": "group",
-      "weight": 0.76
+      "term": "otp",
+      "weight": 0.762
+    },
+    {
+      "term": "have won",
+      "weight": 0.755
     }
   ],
   "top_safe_terms": [
     {
       "term": "click",
-      "weight": -1.277
-    },
-    {
-      "term": "cashback",
-      "weight": -0.968
+      "weight": -1.461
     },
     {
       "term": "win",
-      "weight": -0.839
+      "weight": -0.862
     },
     {
-      "term": "for delivery",
-      "weight": -0.826
-    },
-    {
-      "term": "free",
-      "weight": -0.774
-    },
-    {
-      "term": "delivery",
-      "weight": -0.734
+      "term": "cashback",
+      "weight": -0.83
     },
     {
       "term": "click bit",
-      "weight": -0.682
+      "weight": -0.764
     },
     {
       "term": "wallet",
-      "weight": -0.595
+      "weight": -0.691
     },
     {
-      "term": "credit",
-      "weight": -0.577
+      "term": "for delivery",
+      "weight": -0.686
     },
     {
-      "term": "recharge",
-      "weight": -0.516
+      "term": "delivery",
+      "weight": -0.677
     },
     {
-      "term": "ref",
-      "weight": -0.475
+      "term": "free",
+      "weight": -0.653
     },
     {
-      "term": "credited to",
-      "weight": -0.466
+      "term": "unlimited",
+      "weight": -0.644
+    },
+    {
+      "term": "calls",
+      "weight": -0.628
     },
     {
       "term": "uidai",
-      "weight": -0.462
+      "weight": -0.627
     },
     {
-      "term": "agent",
-      "weight": -0.461
+      "term": "ref",
+      "weight": -0.62
     },
     {
-      "term": "share only",
-      "weight": -0.461
+      "term": "use",
+      "weight": -0.611
+    },
+    {
+      "term": "book",
+      "weight": -0.609
+    },
+    {
+      "term": "store",
+      "weight": -0.581
     }
   ],
   "category_names": {
@@ -575,7 +575,13 @@
     "otp_theft": "OTP theft",
     "bill_disconnect": "Fake electricity / gas disconnection",
     "digital_arrest": "'Digital arrest' / police impersonation",
-    "investment": "Fake investment / trading tips"
+    "investment": "Fake investment / trading tips",
+    "family_emergency": "'New number' / family emergency",
+    "customer_care": "Fake customer care / remote access",
+    "malicious_app": "Malicious app (APK) download",
+    "challan_fastag": "Fake traffic challan / FASTag",
+    "account_update": "Fake payment or account update",
+    "govt_scheme": "Fake government scheme"
   },
-  "version": "3.0.0"
+  "version": "3.1.0"
 }

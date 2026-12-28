@@ -21,7 +21,7 @@ jobs:
         run: ruff check src tests --select E,F,W --ignore E501,E702
       - name: Train model
         run: |
-          python data/generate_india.py --n 7000
+          python data/generate_india.py --n 9000
           PYTHONPATH=src python -c "from scamshield.train import train_and_save; train_and_save()"
       - name: Test
         run: python -m pytest -q

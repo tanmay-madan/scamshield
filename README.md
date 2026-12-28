@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://huggingface.co/spaces/Tanmaymadan2724/scamshield"><img src="https://img.shields.io/badge/Try_the_live_demo-c4122f?style=for-the-badge" alt="Try the live demo"></a>
   <a href="#get-started-in-one-minute"><img src="https://img.shields.io/badge/Get_started-14284a?style=for-the-badge" alt="Get started"></a>
   <a href="#api"><img src="https://img.shields.io/badge/API_reference-4a5d7a?style=for-the-badge" alt="API reference"></a>
   <a href="#how-it-works"><img src="https://img.shields.io/badge/How_it_works-4a5d7a?style=for-the-badge" alt="How it works"></a>
@@ -28,9 +29,9 @@
 
 ## Why ScamShield
 
-Fake KYC alerts, UPI "refunds", task jobs and "digital arrest" threats reach Indian phones every day, written in English, Hinglish or Hindi. Generic spam filters weren't built for them, and they can't tell a scam from an ordinary Airtel offer.
+Fake KYC alerts, UPI "refunds", "new number" family emergencies, fake challans, APK files and "digital arrest" threats reach Indian phones every day, written in English, Hinglish or Hindi. Generic spam filters weren't built for them, and they can't tell a scam from an ordinary Airtel offer.
 
-ScamShield gives every message one of three verdicts, **scam**, **advert** or **safe**, and shows exactly why: the warning signs in the text, the risky links and what to do next.
+ScamShield gives every message one of three verdicts, **scam**, **advert** or **safe**, names the scam type (16 of them), and shows exactly why: the warning signs in the text, the risky links and what to do next.
 
 ## Features
 
@@ -69,10 +70,11 @@ Every number comes from messages the model **never saw during training**.
 
 | Result | What it measures |
 |:--|:--|
-| **98.5%** | accuracy on 667 real Indian SMS (scam, advert or safe) |
+| **98.4%** | accuracy on 667 real Indian SMS (scam, advert or safe) |
 | **0%** | of real adverts flagged as scams, down from 98.6% with a two-label model |
-| **96.2%** | accuracy on unseen Indian scam phrasings, averaged over 5 splits |
-| **0.17 ms** | per message on a regular CPU |
+| **97.4%** | accuracy on unseen Indian scam phrasings, averaged over 5 splits |
+| **54 / 55** | hand-written challenge messages, including look-alike safe ones (`make challenge`) |
+| **0.18 ms** | per message on a regular CPU |
 
 **Known weakness:** public data has very few real Indian scams (23), so the model caught 4 of the 8 real scams in the test set. Collecting real reported scams is the top item on the roadmap. Full evaluation: [`reports/metrics.json`](reports/metrics.json).
 
@@ -84,13 +86,13 @@ Whole scam *templates* are held out, so a model can't score well by memorising p
 
 | Model | New phrasings | F1 | Real Indian SMS | Brier ↓ | Latency |
 |:--|:--|:--|:--|:--|:--|
-| **Logistic regression** (in use) | **96.2% ± 2.9** | **0.953** | **98.5%** | **0.030** | 0.17 ms |
-| Linear SVM (calibrated) | 92.6% ± 1.9 | 0.906 | 97.8% | 0.051 | 0.20 ms |
-| Naive Bayes | 86.7% ± 3.2 | 0.865 | 93.4% | 0.122 | 0.20 ms |
+| **Logistic regression** (in use) | **97.4% ± 1.7** | **0.973** | **98.4%** | **0.030** | 0.18 ms |
+| Linear SVM (calibrated) | 95.5% ± 2.2 | 0.953 | 97.3% | 0.049 | 0.17 ms |
+| Naive Bayes | 84.3% ± 4.6 | 0.858 | 92.8% | 0.135 | 0.17 ms |
 
-The real messages come from the [Indian Telecom SMS Spam Collection](https://github.com/junioralive/india-spam-sms-classification) (MIT licence). Its *ham / spam* labels don't answer "is this a scam?", so [`data/label_real.py`](data/label_real.py) relabels each message as safe, advert or scam and records the reason in [`india_real_labeled.csv`](data/real/india_real_labeled.csv). Near-duplicates never appear on both sides of the split. Without this data in training, real-message accuracy drops to 74.4%.
+The real messages come from the [Indian Telecom SMS Spam Collection](https://github.com/junioralive/india-spam-sms-classification) (MIT licence). Its *ham / spam* labels don't answer "is this a scam?", so [`data/label_real.py`](data/label_real.py) relabels each message as safe, advert or scam and records the reason in [`india_real_labeled.csv`](data/real/india_real_labeled.csv). Near-duplicates never appear on both sides of the split. Without this data in training, real-message accuracy drops to 76.6%.
 
-Other limitations: the real-data labels come from one reviewer, the QR check can't confirm who owns a UPI ID, and scam-type prediction (about 66% accurate) is weaker for task-job and loan-app scams.
+Other limitations: the real-data labels come from one reviewer, the QR check can't confirm who owns a UPI ID, and naming the exact scam type among 16 is harder than spotting a scam (about 57% accurate on held-out phrasings).
 
 </details>
 
@@ -119,7 +121,7 @@ git clone https://github.com/tanmay-madan/scamshield.git && cd scamshield
 make install && make train && make run
 ```
 
-Open http://localhost:8000. Run `make test` for the 67 tests, or `make docker` to run everything, OCR included, at http://localhost:7860. To host it for free, push the repository to a Hugging Face Docker Space.
+Open http://localhost:8000. Run `make test` for the 91 tests, or `make docker` to run everything, OCR included, at http://localhost:7860. The [live demo](https://huggingface.co/spaces/Tanmaymadan2724/scamshield) runs on a free Hugging Face Space.
 
 ## API
 
@@ -175,6 +177,7 @@ tests/             pytest suite
 - [x] Hindi text and OCR
 - [x] Real Indian SMS evaluation, adverts separated from scams
 - [x] UPI QR check and fraud reports
+- [x] 16 scam types, including "new number" family emergencies, APK files, fake challans and fake customer care
 - [ ] Retrain on real reported scams from user feedback
 - [ ] Fine-tune MuRIL or IndicBERT against this baseline
 - [ ] WhatsApp and Telegram bot: forward a message, get a verdict

@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 # build the dataset and train the production model into the image (~10s)
-RUN python data/generate_india.py --n 7000 --out data/processed/india.csv \
+RUN python data/generate_india.py --n 9000 --out data/processed/india.csv \
     && PYTHONPATH=src python -c "from scamshield.train import train_and_save; train_and_save()"
 
 ENV PYTHONPATH=src PORT=7860

@@ -166,3 +166,23 @@ def test_report_api_and_analyze_include_report():
     r = client.post("/api/report", json={"text": text, "sender": "AD-SBIBNK", "medium": "SMS"})
     assert r.status_code == 200 and "AD-SBIBNK" in r.json()["text"]
     assert "report" not in client.post("/api/analyze", json={"text": "Lunch at 1?"}).json()
+
+
+@pytest.mark.parametrize("payload", [
+    "upi://pay?pa=Q629384710@ybl&pn=Raju%20Tea%20Stall&mc=0000",                      # PhonePe shop sticker
+    "upi://pay?pa=paytmqr281005050101abcd@paytm&pn=Sharma%20Store&mc=5411",           # Paytm soundbox
+    "upi://pay?pa=bistro.cafe@okbizaxis&pn=Bistro%20Cafe&mc=5812&am=1240&tn=Bill",    # shop bill with amount
+    "upi://pay?pa=neha.s@oksbi&pn=Neha%20Sharma&am=450&tn=Dinner",                    # friend splitting a bill
+    "upi://pay?pa=aman.v@axisb&pn=Aman%20Verma",                                       # less common bank handle
+])
+def test_everyday_qr_codes_are_not_flagged(payload):
+    assert qr.check_payload(payload)["verdict"] == "safe"
+
+
+def test_shop_qr_is_not_called_a_person():
+    r = qr.check_payload("upi://pay?pa=Q629384710@ybl&pn=Raju%20Tea%20Stall&mc=0000")
+    assert "number_vpa" not in {f["key"] for f in r["flags"]}
+
+
+def test_malformed_handle_is_suspicious():
+    assert qr.check_payload("upi://pay?pa=rahul@12-x&pn=Rahul")["verdict"] == "suspicious"
